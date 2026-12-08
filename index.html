@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="yv3P143AOGHYTqziHRz1M8BVdjcAy42PKgIfx1pbOr4" />
+<title>Escola dos Jogos – 5º ano</title>
+<meta name="claude:search" content="Site de jogos educativos para o 5º ano do ensino fundamental. Tem uma aba Comunidade com jogos criados por outras crianças. A criança joga matemática, português, troco em reais, cria histórias e pixel art, ganha moedas e gasta na loja de avatares e temas. Visual colorido, parecido com apps de aprendizagem gamificados.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#6c4cf1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Escola dos Jogos">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Fredoka:wght@400;500;600;700&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f4f1ff;--card:#fff;--tx:#241f3a;--mu:#6b6585;--ac:#6c4cf1;--ok:#1f9d55;--bad:#d64545;--bd:#e0dbf5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#17142a;--card:#241f3f;--tx:#f1eeff;--mu:#a9a3c7;--bd:#3a3360}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#17142a;--card:#241f3f;--tx:#f1eeff;--mu:#a9a3c7;--bd:#3a3360}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Trebuchet MS",Verdana,system-ui,sans-serif;line-height:1.45}
+.w{max-width:760px;margin:0 auto;padding:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--ac);color:#fff;border-radius:18px;padding:12px 16px}
+header h1{font-size:1.1rem;margin:0}
+.cr{display:block;color:#ffd23f;font-size:.6rem;line-height:1.2;margin-top:1px}
+.coin{background:#ffd23f;color:#4a3500;font-weight:bold;border-radius:99px;padding:6px 14px;white-space:nowrap}
+.av{font-size:1.8rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.card{background:var(--card);border:2px solid var(--bd);border-radius:18px;padding:14px}
+.game{cursor:pointer;text-align:center;font:inherit;color:inherit}
+.game:hover{border-color:var(--ac)}
+.game .e{font-size:2.3rem;display:block}
+.game b{display:block}.game small{color:var(--mu)}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:bold}
+.btn.g{background:transparent;color:var(--ac);border:2px solid var(--ac)}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opt{background:var(--card);color:var(--tx);border:2px solid var(--bd);border-radius:12px;padding:12px;text-align:left;font-size:1rem}
+.opt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.opt.no{background:var(--bad);color:#fff;border-color:var(--bad)}
+h2{margin:6px 0 10px}p{margin:6px 0}.mu{color:var(--mu)}
+.bar{height:10px;background:var(--bd);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.money{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.m{border:2px solid #0003;border-radius:10px;padding:8px 10px;font-weight:bold;color:#222;min-width:64px}
+.m.c{border-radius:99px;min-width:56px;text-align:center}
+.px{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;max-width:340px;margin:10px auto;touch-action:none}
+.px div{aspect-ratio:1;background:#fff;border:1px solid #0002}
+.pal{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pal button{width:34px;height:34px;border-radius:50%;border:3px solid transparent}
+.pal button.s{border-color:var(--tx)}
+textarea{width:100%;min-height:130px;border-radius:12px;border:2px solid var(--bd);padding:10px;font:inherit;background:var(--card);color:var(--tx)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:var(--bd);border-radius:99px;padding:6px 12px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#ffd23f;color:#4a3500;font-weight:bold;border-radius:99px;padding:10px 18px;opacity:0;transition:.3s;pointer-events:none}
+.toast.on{opacity:1}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+header{position:sticky;top:8px;z-index:5;box-shadow:0 6px 18px #0003}
+.hero{margin:14px 0;padding:18px;border-radius:20px;background:linear-gradient(135deg,var(--ac),#ff7ab6);color:#fff}
+.hero h2{margin:0 0 4px;font-size:1.4rem}.hero p{margin:0}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 0 10px;position:sticky;top:66px;z-index:4;background:var(--bg)}
+.tab{flex:none;border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:6px 14px;font-weight:bold}
+.tab.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.pg{padding:0;overflow:hidden;text-align:left;transition:transform .15s,box-shadow .15s}
+.pg:hover{transform:translateY(-3px);box-shadow:0 8px 18px #0003}
+.th{display:flex;align-items:center;justify-content:center;height:100px;font-size:3.2rem;position:relative;text-shadow:0 3px 6px #0004}
+.th i{position:absolute;top:8px;left:8px;font-style:normal;font-size:.66rem;background:#0005;color:#fff;border-radius:99px;padding:2px 8px;text-shadow:none}
+.pg b{padding:10px 12px 12px}
+.inp{width:100%;padding:10px;border-radius:10px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;margin:4px 0}
+.hr{display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:52%}
+.msg{font-family:"Dancing Script","Segoe Script","Brush Script MT","Snell Roundhand",cursive;font-size:1.05rem;line-height:1.15;text-align:right;color:#ffe9a8;text-shadow:0 1px 2px #0004}
+.msg .ml{color:#fff;font-weight:bold}
+
+/* ===== visual caprichado ===== */
+:root{--pat:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='3'><path d='M30 40l4 9 10 1-8 7 3 10-9-5-9 5 3-10-8-7 10-1z' fill='%23ffd23f66' stroke='none'/><circle cx='150' cy='34' r='9' stroke='%236c4cf155'/><path d='M205 70v18M196 79h18' stroke='%23ff7ab655'/><path d='M90 100q8-12 16 0t16 0t16 0' stroke='%232bb4a955'/><path d='M28 150l10 18h-20z' stroke='%236c4cf155'/><circle cx='188' cy='160' r='5' fill='%23ffd23f66' stroke='none'/><path d='M110 190l4 9 10 1-8 7 3 10-9-5-9 5 3-10-8-7 10-1z' fill='%23ff7ab655' stroke='none'/><rect x='198' y='195' width='20' height='20' rx='5' stroke='%232bb4a955' transform='rotate(18 208 205)'/><circle cx='60' cy='215' r='7' stroke='%23ff7ab655'/><path d='M150 140l12 0M156 134l0 12' stroke='%236c4cf155'/></g></svg>");--rad:22px;--sh:0 8px 22px rgba(60,40,140,.14);--sh2:0 14px 30px rgba(60,40,140,.24);--ac2:#ff7ab6;
+--bgfx:radial-gradient(900px 520px at 8% -8%,#ffe3f3 0,#ffe3f300 60%),radial-gradient(800px 520px at 100% 0,#d9e8ff 0,#d9e8ff00 58%),radial-gradient(900px 600px at 50% 112%,#fff0c9 0,#fff0c900 60%),linear-gradient(180deg,#f6f2ff,#efeaff)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pat:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='3'><path d='M30 40l4 9 10 1-8 7 3 10-9-5-9 5 3-10-8-7 10-1z' fill='%23ffd23f33' stroke='none'/><circle cx='150' cy='34' r='9' stroke='%23a18bff40'/><path d='M205 70v18M196 79h18' stroke='%23ff7ab638'/><path d='M90 100q8-12 16 0t16 0t16 0' stroke='%235eead438'/><path d='M28 150l10 18h-20z' stroke='%23a18bff40'/><circle cx='188' cy='160' r='5' fill='%23ffd23f33' stroke='none'/><path d='M110 190l4 9 10 1-8 7 3 10-9-5-9 5 3-10-8-7 10-1z' fill='%23ff7ab638' stroke='none'/><rect x='198' y='195' width='20' height='20' rx='5' stroke='%235eead438' transform='rotate(18 208 205)'/><circle cx='60' cy='215' r='7' stroke='%23ff7ab638'/><path d='M150 140l12 0M156 134l0 12' stroke='%23a18bff40'/></g></svg>");--sh:0 8px 22px rgba(0,0,0,.35);--sh2:0 14px 30px rgba(0,0,0,.5);--bgfx:radial-gradient(900px 520px at 8% -8%,#4a1f63 0,#4a1f6300 60%),radial-gradient(800px 520px at 100% 0,#1c3a6e 0,#1c3a6e00 58%),radial-gradient(900px 600px at 50% 112%,#3b2a63 0,#3b2a6300 60%),linear-gradient(180deg,#1b1632,#130f26)}}
+:root[data-theme="dark"]{--pat:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'><g fill='none' stroke-linecap='round' stroke-linejoin='round' stroke-width='3'><path d='M30 40l4 9 10 1-8 7 3 10-9-5-9 5 3-10-8-7 10-1z' fill='%23ffd23f33' stroke='none'/><circle cx='150' cy='34' r='9' stroke='%23a18bff40'/><path d='M205 70v18M196 79h18' stroke='%23ff7ab638'/><path d='M90 100q8-12 16 0t16 0t16 0' stroke='%235eead438'/><path d='M28 150l10 18h-20z' stroke='%23a18bff40'/><circle cx='188' cy='160' r='5' fill='%23ffd23f33' stroke='none'/><path d='M110 190l4 9 10 1-8 7 3 10-9-5-9 5 3-10-8-7 10-1z' fill='%23ff7ab638' stroke='none'/><rect x='198' y='195' width='20' height='20' rx='5' stroke='%235eead438' transform='rotate(18 208 205)'/><circle cx='60' cy='215' r='7' stroke='%23ff7ab638'/><path d='M150 140l12 0M156 134l0 12' stroke='%23a18bff40'/></g></svg>");--sh:0 8px 22px rgba(0,0,0,.35);--sh2:0 14px 30px rgba(0,0,0,.5);--bgfx:radial-gradient(900px 520px at 8% -8%,#4a1f63 0,#4a1f6300 60%),radial-gradient(800px 520px at 100% 0,#1c3a6e 0,#1c3a6e00 58%),radial-gradient(900px 600px at 50% 112%,#3b2a63 0,#3b2a6300 60%),linear-gradient(180deg,#1b1632,#130f26)}
+html{min-height:100%;background:var(--bg)}
+body{font-family:"Fredoka","Trebuchet MS",Verdana,system-ui,sans-serif;background:transparent;position:relative;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:var(--bgfx)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background-image:var(--pat);background-size:240px 240px;pointer-events:none;animation:drift 90s linear infinite}
+@keyframes drift{to{background-position:240px 240px}}
+.fx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.fx span{position:absolute;bottom:-60px;font-size:1.7rem;opacity:.0;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18));animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) rotate(-12deg);opacity:0}10%{opacity:.55}85%{opacity:.5}100%{transform:translateY(-115vh) rotate(14deg);opacity:0}}
+.w{position:relative;z-index:1;padding-bottom:40px}
+::selection{background:var(--ac);color:#fff}
+header{background:linear-gradient(135deg,var(--ac),#ff7ab6 135%);border-radius:var(--rad);border:2px solid #ffffff44;box-shadow:0 10px 26px rgba(60,40,140,.32),inset 0 1px 0 #ffffff66;position:sticky;overflow:hidden}
+header::before{content:"";position:absolute;right:-30px;top:-50px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,#ffffff3a,#fff0 70%);pointer-events:none}
+header::after{content:"";position:absolute;left:-20px;bottom:-60px;width:130px;height:130px;border-radius:50%;background:radial-gradient(circle,#ffd23f33,#ffd23f00 70%);pointer-events:none}
+header>*{position:relative;z-index:1}
+header h1{font-size:1.25rem;font-weight:700;letter-spacing:.2px;text-shadow:0 2px 6px rgba(0,0,0,.25)}
+.av{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:#ffffff2e;border:2px solid #ffffff66;box-shadow:inset 0 2px 6px #ffffff40,0 4px 10px rgba(0,0,0,.2);font-size:1.9rem;animation:bob 3.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px) rotate(-4deg)}}
+.coin{background:linear-gradient(180deg,#ffe680,#ffc21a);box-shadow:0 3px 0 #c98f00,0 6px 12px rgba(0,0,0,.2);font-weight:700;border:0}
+.card{border-radius:var(--rad);border:2px solid var(--bd);box-shadow:var(--sh);background:linear-gradient(180deg,var(--card),var(--card))}
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:22px 20px;background:linear-gradient(135deg,var(--ac) 0,#ff7ab6 120%);box-shadow:0 14px 30px rgba(60,40,140,.28),inset 0 1px 0 #ffffff55}
+.hero::before{content:"✨";position:absolute;right:16px;top:8px;font-size:2.4rem;opacity:.9;animation:twinkle 2.8s ease-in-out infinite}
+.hero::after{content:"";position:absolute;left:-40px;bottom:-70px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#ffffff30,#fff0 70%)}
+@keyframes twinkle{50%{transform:scale(1.2) rotate(12deg);opacity:.6}}
+.hero h2{font-size:1.65rem;font-weight:700;text-shadow:0 2px 8px rgba(0,0,0,.25)}
+.hero p{opacity:.95;font-weight:500}
+.tabs{top:calc(var(--hh,66px) + 6px);padding:8px 4px 12px;scrollbar-width:none;background:linear-gradient(180deg,var(--bg) 70%,transparent)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{box-shadow:0 3px 0 var(--bd);transition:transform .12s,box-shadow .12s,background .2s;font-weight:600}
+.tab:hover{transform:translateY(-2px)}
+.tab:active{transform:translateY(2px);box-shadow:none}
+.tab.on{background:linear-gradient(135deg,var(--ac),#ff7ab6 150%);border-color:transparent;box-shadow:0 4px 0 rgba(0,0,0,.18),0 8px 16px rgba(108,76,241,.35)}
+h2{font-weight:700}
+.grid{gap:16px}
+.pg{border-radius:24px;border:2px solid var(--bd);box-shadow:var(--sh);transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .18s,border-color .18s;animation:pop .45s both}
+.pg:hover{transform:translateY(-6px) scale(1.03);box-shadow:var(--sh2);border-color:var(--ac)}
+.pg:active{transform:scale(.97)}
+.grid .pg:nth-child(2){animation-delay:.04s}.grid .pg:nth-child(3){animation-delay:.08s}.grid .pg:nth-child(4){animation-delay:.12s}.grid .pg:nth-child(5){animation-delay:.16s}.grid .pg:nth-child(6){animation-delay:.2s}.grid .pg:nth-child(n+7){animation-delay:.24s}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.94)}}
+.th{height:108px;font-size:3.4rem}
+.th::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#ffffff40 0,#ffffff00 38%);pointer-events:none}
+.th i{background:#0000004d;backdrop-filter:blur(2px);font-weight:600;letter-spacing:.2px}
+.pg b{font-weight:600;font-size:.95rem;line-height:1.2}
+.btn{background:linear-gradient(135deg,var(--ac),#ff7ab6 180%);box-shadow:0 4px 0 rgba(0,0,0,.2),0 8px 16px rgba(108,76,241,.28);border-radius:14px;padding:11px 18px;transition:transform .1s,box-shadow .1s,filter .2s;font-weight:600}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.btn.g{background:var(--card);box-shadow:0 4px 0 var(--bd);border-color:var(--ac)}
+.opt{border-radius:16px;box-shadow:0 3px 0 var(--bd);transition:transform .12s,border-color .15s,box-shadow .12s;font-weight:500}
+.opt:hover{transform:translateY(-2px);border-color:var(--ac)}
+.opt:active{transform:translateY(2px);box-shadow:none}
+.opt.ok{background:linear-gradient(180deg,#34c978,var(--ok));box-shadow:0 3px 0 #146c3a}
+.opt.no{background:linear-gradient(180deg,#ee6a6a,var(--bad));box-shadow:0 3px 0 #9b2c2c;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.bar{height:14px;border-radius:99px;box-shadow:inset 0 2px 4px rgba(0,0,0,.12)}
+.bar i{background:linear-gradient(90deg,var(--ac),#ff7ab6);border-radius:99px;transition:width .4s}
+.chip{background:linear-gradient(135deg,var(--bd),var(--card));border:2px solid var(--bd);font-weight:500}
+textarea,.inp{border-radius:16px;transition:border-color .15s,box-shadow .15s}
+textarea:focus,.inp:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 4px rgba(108,76,241,.2)}
+.toast{background:linear-gradient(180deg,#ffe680,#ffc21a);box-shadow:0 4px 0 #c98f00,0 10px 22px rgba(0,0,0,.25)}
+.m{box-shadow:0 3px 0 #0003}
+.msg{font-size:1.1rem}
+@media (max-width:520px){.hero h2{font-size:1.4rem}.grid{gap:12px}.av{width:46px;height:46px}}
+@media (prefers-reduced-motion:reduce){body::after,.av,.hero::before,.fx span,.pg{animation:none!important}.fx{display:none}}
+
+/* ===== liquid glass ===== */
+:root{--gl:rgba(255,255,255,.5);--gl2:rgba(255,255,255,.34);--glb:rgba(255,255,255,.8);--glt:rgba(255,255,255,.95);--gls:rgba(80,60,170,.16);--glblur:blur(18px) saturate(185%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gl:rgba(70,58,128,.4);--gl2:rgba(70,58,128,.28);--glb:rgba(255,255,255,.2);--glt:rgba(255,255,255,.35);--gls:rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--gl:rgba(70,58,128,.4);--gl2:rgba(70,58,128,.28);--glb:rgba(255,255,255,.2);--glt:rgba(255,255,255,.35);--gls:rgba(0,0,0,.4)}
+.blob{position:fixed;z-index:-1;border-radius:50%;filter:blur(46px);opacity:.75;pointer-events:none;animation:blobf 24s ease-in-out infinite alternate}
+.blob.b1{width:340px;height:340px;left:-90px;top:12%;background:radial-gradient(circle at 35% 35%,#ff9ad0,#a78bfa 70%,#a78bfa00)}
+.blob.b2{width:300px;height:300px;right:-80px;top:44%;background:radial-gradient(circle at 40% 40%,#7dd3fc,#6c8cff 70%,#6c8cff00);animation-delay:-9s}
+.blob.b3{width:280px;height:280px;left:30%;bottom:-100px;background:radial-gradient(circle at 40% 40%,#ffe27a,#ffa66b 70%,#ffa66b00);animation-delay:-16s}
+@keyframes blobf{to{transform:translate(60px,-80px) scale(1.2)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .blob{opacity:.5}}
+:root[data-theme="dark"] .blob{opacity:.5}
+/* superfícies de vidro */
+.card,.opt,.tab:not(.on),.btn.g,.chip,textarea,.inp{background-color:var(--gl);background-image:linear-gradient(135deg,rgba(255,255,255,.4),rgba(255,255,255,0) 42%,rgba(255,255,255,.14));border:1.5px solid var(--glb);box-shadow:inset 0 1.5px 0 var(--glt),inset 0 -1.5px 0 rgba(255,255,255,.14),inset 0 0 22px rgba(255,255,255,.14),0 10px 28px var(--gls)}
+.card:not(.pg),.opt,.btn.g,.chip,textarea,.inp{-webkit-backdrop-filter:var(--glblur);backdrop-filter:var(--glblur)}
+.tab:not(.on){-webkit-backdrop-filter:blur(12px) saturate(170%);backdrop-filter:blur(12px) saturate(170%)}
+.pg{background-color:var(--gl2)}
+.pg:hover,.opt:hover,.tab:hover{border-color:var(--glt)}
+.pg b{color:var(--tx)}
+header{background:linear-gradient(135deg,rgba(108,76,241,.82),rgba(255,122,182,.68));background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 80%,transparent),color-mix(in srgb,#ff7ab6 66%,transparent));-webkit-backdrop-filter:blur(20px) saturate(190%);backdrop-filter:blur(20px) saturate(190%);border:1.5px solid rgba(255,255,255,.55);box-shadow:inset 0 2px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(255,255,255,.18),inset 0 0 30px rgba(255,255,255,.14),0 12px 30px rgba(60,40,140,.3)}
+.hero{background:linear-gradient(135deg,rgba(108,76,241,.8),rgba(255,122,182,.7));background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 80%,transparent),color-mix(in srgb,#ff7ab6 68%,transparent));-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);border:1.5px solid rgba(255,255,255,.5);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 0 34px rgba(255,255,255,.16),0 14px 32px rgba(60,40,140,.26)}
+.tab.on{border:1.5px solid rgba(255,255,255,.6);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),0 8px 18px rgba(108,76,241,.35)}
+.btn{border:1.5px solid rgba(255,255,255,.5);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6),inset 0 -2px 6px rgba(0,0,0,.12),0 8px 18px rgba(108,76,241,.3)}
+.btn:active{box-shadow:inset 0 2px 6px rgba(0,0,0,.2)}
+.coin{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),inset 0 -2px 4px rgba(150,100,0,.25),0 6px 14px rgba(0,0,0,.2)}
+.toast{-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);background:linear-gradient(180deg,rgba(255,230,128,.85),rgba(255,194,26,.8));border:1.5px solid rgba(255,255,255,.6);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),0 10px 24px rgba(0,0,0,.25)}
+.opt.ok{background:linear-gradient(180deg,rgba(52,201,120,.9),rgba(31,157,85,.88));border-color:rgba(255,255,255,.55)}
+.opt.no{background:linear-gradient(180deg,rgba(238,106,106,.9),rgba(214,69,69,.88));border-color:rgba(255,255,255,.55)}
+.tabs{background:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent);mask-image:linear-gradient(180deg,#000 78%,transparent)}
+/* brilho que passeia no vidro */
+.pg::before,.card:not(.pg)::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s;pointer-events:none;z-index:2}
+.pg,.card{position:relative}
+.pg:hover::before{transform:translateX(120%)}
+@media (prefers-reduced-motion:reduce){.blob{animation:none}.pg::before{display:none}}
+
+/* ===== modo leve (menos travadas) ===== */
+:root{--gl:rgba(255,255,255,.68);--gl2:rgba(255,255,255,.6)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gl:rgba(62,52,112,.62);--gl2:rgba(62,52,112,.55)}}
+:root[data-theme="dark"]{--gl:rgba(62,52,112,.62);--gl2:rgba(62,52,112,.55)}
+body::after{animation:none}
+.blob{animation:none;filter:none;opacity:.5}
+.fx span{filter:none;will-change:transform,opacity}
+.card:not(.pg),.opt,.btn.g,.chip,textarea,.inp,.tab:not(.on),.tabs,.hero,.th i{-webkit-backdrop-filter:none;backdrop-filter:none}
+.tabs{-webkit-mask-image:none;mask-image:none;background:linear-gradient(180deg,var(--bg) 75%,transparent)}
+.card,.opt,.tab:not(.on),.btn.g,.chip,textarea,.inp{box-shadow:inset 0 1.5px 0 var(--glt),0 4px 12px var(--gls)}
+.pg{box-shadow:0 3px 9px var(--gls);transition:transform .15s;animation:none;content-visibility:auto;contain-intrinsic-size:auto 175px}
+.pg:hover{box-shadow:0 6px 14px var(--gls);transform:translateY(-4px)}
+.grid .pg:nth-child(-n+8){animation:pop .4s both}
+.pg::before,.card:not(.pg)::before{display:none}
+.th{text-shadow:none}
+.hero::before{animation:none}
+header{-webkit-backdrop-filter:blur(10px) saturate(170%);backdrop-filter:blur(10px) saturate(170%)}
+@media (hover:none){.pg:hover{transform:none;box-shadow:0 3px 9px var(--gls)}}
+body.playing header{display:none}
+/* ===== v3 pastel vibrante ===== */
+:root{--bgfx:radial-gradient(700px 480px at 6% -6%,#ffd6ec 0,#ffd6ec00 62%),radial-gradient(760px 520px at 104% 2%,#c9e4ff 0,#c9e4ff00 60%),radial-gradient(800px 560px at 10% 108%,#d4f7e3 0,#d4f7e300 60%),radial-gradient(720px 520px at 100% 100%,#fff0b8 0,#fff0b800 60%),linear-gradient(180deg,#fcf8ff,#f2edff)}
+.hero{border-radius:30px;padding:24px 20px 18px;background:linear-gradient(120deg,var(--ac),#ff8fc7 72%,#ffd36e 135%)}
+.hero h2{font-size:1.8rem}
+.lvr{margin-top:14px;display:grid;gap:5px}
+.lvr .bar{background:#ffffff55;height:16px}
+.lvr .bar i{background:linear-gradient(90deg,#fff,#ffe27a)}
+.lvr small{font-weight:600;opacity:.95}
+.lvb{background:linear-gradient(180deg,#d9c9ff,#a78bfa)!important;color:#2a1a66!important;box-shadow:inset 0 1.5px 0 #fff9,0 5px 12px rgba(0,0,0,.18)!important}
+.qcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0 8px}
+.qc{padding:14px 16px}.qc p{margin:4px 0 10px}
+.srch{margin:8px 0 2px;border-radius:99px;padding:12px 20px;font-weight:500}
+.card{border-radius:26px}
+.btn{border-radius:99px;padding:11px 22px}
+.pg{border-radius:26px}
+.pg:hover{box-shadow:0 12px 24px color-mix(in srgb,var(--k,#7c5cff) 40%,transparent)}
+.th{height:112px}
+.tab{padding:7px 16px}
+.cmb{font-weight:700;color:#ff6b2c;display:inline-block;animation:pulse .5s}
+@keyframes pulse{50%{transform:scale(1.35)}}
+.cf{position:fixed;left:0;top:0;z-index:50;pointer-events:none;font-size:1.4rem;animation:cf 1.05s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes cf{0%{transform:translate(var(--x),var(--y)) scale(.4);opacity:1}100%{transform:translate(calc(var(--x) + var(--dx)),calc(var(--y) + var(--dy) + 90px)) rotate(var(--r)) scale(1.1);opacity:0}}
+.flt{position:fixed;z-index:60;pointer-events:none;white-space:nowrap;font-weight:700;font-size:1.4rem;color:#ff6b2c;text-shadow:0 2px 0 #fff,0 5px 12px rgba(0,0,0,.25);transform:translate(-50%,-10px);animation:flt .95s ease-out forwards}
+@keyframes flt{to{transform:translate(-50%,-80px) scale(1.25);opacity:0}}
+.qz{counter-reset:o}
+.qz .opt{display:flex;align-items:center;gap:12px}
+.qz .opt::before{counter-increment:o;content:counter(o,upper-alpha);flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.95rem;color:#fff;background:linear-gradient(135deg,var(--ac),#ff8fc7)}
+.qz .opt.ok::before,.qz .opt.no::before{background:#ffffff40}
+.petbig{font-size:5.5rem;display:inline-block;animation:bob 3s ease-in-out infinite}
+.ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.ac{text-align:center;padding:12px}
+.ac .e{font-size:2.3rem;display:block}
+.ac.lock{opacity:.55;filter:grayscale(1)}
+@media (prefers-reduced-motion:reduce){.cf,.flt{display:none}.petbig,.cmb{animation:none}}
+</style>
+</head>
+<body>
+<div class="w">
+<header><span class="av" id="av"></span><div style="flex:1;min-width:0"><h1 id="ttl">Escola dos Jogos</h1><small class="cr">criado por Henrique Gabriel dos Santos</small></div><div class="hr"><div class="msg"><span class="ml">Mensagem do criador:</span> Minha inspiração atualmente é a minha querida professora Tami Cavassim.</div><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button id="mu" class="coin" style="border:0" onclick="musTog()">🎵</button><span class="coin lvb" id="lv"></span><span class="coin" id="coin"></span></span></div></header>
+<main id="main"></main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+var U=null;try{U=JSON.parse(localStorage.getItem("jogos5user"))}catch(e){}
+function KEY(){return "jogos5:"+(U?U.id:"guest")}
+var S0=JSON.stringify({coins:0,avatar:"🦊",owned:["🦊"],theme:"#6c4cf1"}),S;
+function load(){S=JSON.parse(S0);try{var raw=localStorage.getItem(KEY())||(U&&U.id=="guest"?localStorage.getItem("jogos5"):null);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}}
+load();
+function save(){try{localStorage.setItem(KEY(),JSON.stringify(S))}catch(e){}}
+var $=function(s){return document.querySelector(s)};
+var rnd=function(a,b){return Math.floor(Math.random()*(b-a+1))+a};
+var pick=function(a){return a[rnd(0,a.length-1)]};
+var shuf=function(a){return a.slice().sort(function(){return Math.random()-.5})};
+function fmt(c){return "R$ "+(c/100).toFixed(2).replace(".",",")}
+function head(){try{checkAch()}catch(e){}$("#ttl").textContent=U?"Olá, "+U.name+"!":"Escola dos Jogos";$("#av").textContent=S.avatar;$("#coin").textContent="🪙 "+S.coins;try{$("#lv").textContent="⭐ Nv "+lvInfo().n}catch(e){}document.documentElement.style.setProperty("--ac",S.theme)}
+function earn(n){if(!n)return;S.coins+=n;ST_().earned+=n;xpAdd(n);save();head();tst("+"+n+" moedas! 🪙");burst(9,null,null,["🪙","✨"])}
+function back(){return '<button class="btn g" onclick="home()">← Menu</button>'}
+
+function home(){
+ head();
+ $("#main").innerHTML='<h2>Escolha um jogo</h2><div class="grid">'+
+ [["➕","Mate Rápida","Contas, frações e decimais","math()"],
+  ["📖","Mestre das Palavras","Ortografia e gramática","port()"],
+  ["💵","Caixa do Mercado","Dê o troco em reais","troco()"],
+  ["✨","Fábrica de Histórias","Invente e escreva","hist()"],
+  ["🎨","Pixel Art","Desenhe e crie","pixel()"],
+  ["🛍️","Loja","Gaste suas moedas","loja()"]].map(function(g){
+  return '<button class="card game" onclick="'+g[3]+'"><span class="e">'+g[0]+'</span><b>'+g[1]+'</b><small>'+g[2]+'</small></button>'}).join("")+'</div>'+
+ '<p class="mu">Cada acerto vale moedas. Use na Loja para trocar seu avatar e as cores do site.</p>';
+}
+
+/* ---------- Quiz engine ---------- */
+function quiz(title,gen,reward){
+ S.seen=S.seen||{};var sn=S.seen[title]=S.seen[title]||[];var list=[];
+ for(var k=0;k<5;k++){var g,t=0,key;
+  do{g=gen();key=g.q+"|"+g.a;t++}while((sn.indexOf(key)>=0||list.some(function(x){return x.q==g.q&&x.a==g.a}))&&t<80);
+  if(sn.indexOf(key)>=0)sn.length=0;
+  list.push(g);sn.push(key);if(sn.length>300)sn.shift()}
+ save();
+ var i=0,ok=0,done=false;
+ function show(){
+  if(i>=list.length){
+   if(ok>=3)party();$("#main").innerHTML='<div class="card"><h2>🏆 Fim da rodada!</h2><p>Você acertou <b>'+ok+' de 5</b>'+(reward?' e ganhou <b>'+ok*reward+'</b> moedas.':'. Jogos criados não dão moedas.')+'</p><div class="row"><button class="btn" id="again">Jogar de novo</button>'+back()+'</div></div>';
+   $("#again").onclick=function(){quiz(title,gen,reward)};return}
+  var q=list[i];done=false;
+  $("#main").innerHTML='<div class="card"><div class="row"><b>'+title+'</b><span id="cmb" class="cmb">'+(CB>=2?"🔥 x"+CB:"")+'</span><span class="mu">'+(i+1)+'/5</span></div><div class="bar"><i style="width:'+i*20+'%"></i></div><h2>'+q.q+'</h2><div class="opts qz">'+
+  q.o.map(function(o,n){return '<button class="opt" data-n="'+n+'">'+o+'</button>'}).join("")+'</div><p id="fb" class="mu"></p><div class="row"><span></span><button class="btn" id="nx" style="display:none">Próxima →</button></div></div>';
+  document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){
+   if(done)return;done=true;var n=+b.dataset.n;
+   document.querySelectorAll(".opt").forEach(function(x,m){if(q.o[m]===q.a)x.classList.add("ok")});
+   if(q.o[n]===q.a){sfx(true);ok++;if(reward)earn(reward);$("#fb").textContent="Muito bem! 🎉"}else{sfx(false);b.classList.add("no");$("#fb").textContent="Quase! A resposta certa é "+q.a+". "+(q.d||"")}
+   $("#nx").style.display="";$("#nx").onclick=function(){i++;show()};
+  }});
+ }
+ show();
+}
+function opts(c,fake){var s=[c];var t=0;while(s.length<4&&t<50){t++;var f=fake();if(s.indexOf(f)<0)s.push(f)}return shuf(s)}
+
+/* ---------- Matemática ---------- */
+function math(){quiz("➕ Mate Rápida",function(){
+ var t=rnd(0,5),a,b,c;
+ if(t==0){a=rnd(120,950);b=rnd(100,900);c=a+b;return{q:a+" + "+b+" = ?",a:c,o:opts(c,function(){return c+pick([-10,10,-100,100,1,-1])*rnd(1,2)})}}
+ if(t==1){a=rnd(500,999);b=rnd(100,499);c=a-b;return{q:a+" − "+b+" = ?",a:c,o:opts(c,function(){return c+pick([-10,10,-100,100,1,-1])})}}
+ if(t==2){a=rnd(12,48);b=rnd(3,9);c=a*b;return{q:a+" × "+b+" = ?",a:c,o:opts(c,function(){return c+pick([-10,10,-b,b,a,-a])})}}
+ if(t==3){b=rnd(3,9);c=rnd(6,25);a=b*c;return{q:a+" ÷ "+b+" = ?",a:c,o:opts(c,function(){return c+pick([-2,-1,1,2,10])})}}
+ if(t==4){var d=pick([2,4,5,10]);var n=d*rnd(2,12);c=n/d;return{q:"Quanto é 1/"+d+" de "+n+"?",a:c,o:opts(c,function(){return c+pick([-2,-1,1,2,c])})}}
+ a=rnd(10,90)/10;b=rnd(10,90)/10;c=(a+b).toFixed(1).replace(".",",");
+ return{q:a.toFixed(1).replace(".",",")+" + "+b.toFixed(1).replace(".",",")+" = ?",a:c,o:opts(c,function(){return (a+b+pick([-1,-.1,.1,1,.5])).toFixed(1).replace(".",",")})}
+},5)}
+
+/* ---------- Português ---------- */
+var PT=[
+{q:"Qual palavra está escrita corretamente?",a:"exceção",o:["exceção","excessão","esceção","eceção"]},
+{q:"Qual é o plural de “cidadão”?",a:"cidadãos",o:["cidadãos","cidadões","cidadães","cidadams"]},
+{q:"Qual é o sinônimo de “veloz”?",a:"rápido",o:["rápido","lento","pesado","calmo"]},
+{q:"Qual é o antônimo de “generoso”?",a:"egoísta",o:["egoísta","bondoso","alegre","forte"]},
+{q:"Complete: Nós ___ ao parque ontem.",a:"fomos",o:["fomos","foi","vamos","iremos"]},
+{q:"Qual palavra é um substantivo?",a:"felicidade",o:["felicidade","correr","bonito","rapidamente"]},
+{q:"Qual frase tem pontuação correta?",a:"Mamãe, onde estão as chaves?",o:["Mamãe, onde estão as chaves?","Mamãe onde, estão as chaves.","Mamãe onde estão, as chaves?","Mamãe, onde estão as chaves!!"]},
+{q:"Quantas sílabas tem “borboleta”?",a:"4",o:["3","4","5","2"]},
+{q:"Qual palavra é um adjetivo?",a:"curioso",o:["curioso","pular","janela","ontem"]},
+{q:"Qual está correto?",a:"Há muito tempo não te vejo.",o:["Há muito tempo não te vejo.","A muito tempo não te vejo.","Ah muito tempo não te vejo.","Á muito tempo não te vejo."]},
+{q:"Qual é o feminino de “leão”?",a:"leoa",o:["leoa","leã","leonesa","leoina"]},
+{q:"Qual palavra tem encontro consonantal?",a:"prato",o:["prato","bola","casa","vida"]}];
+function port(){var pool=shuf(PT),k=0;quiz("📖 Mestre das Palavras",function(){var x=pool[k++%pool.length];return{q:x.q,a:x.a,o:shuf(x.o)}},6)}
+
+/* ---------- Troco ---------- */
+var BILLS=[[20000,"#6aa0d8","R$ 200"],[10000,"#7bb6e8","R$ 100"],[5000,"#e8b36a","R$ 50"],[2000,"#e8c34a","R$ 20"],[1000,"#e88a8a","R$ 10"],[500,"#b78ad8","R$ 5"],[200,"#9ad08a","R$ 2"],[100,"#d9c27a","R$ 1"],[50,"#d9c27a","50¢"],[25,"#c9b27a","25¢"],[10,"#c9b27a","10¢"],[5,"#c9b27a","5¢"]];
+function troco(){
+ var round=0,gain=0;
+ function nova(){
+  var price=rnd(30,1800)*5,paid=[1000,2000,5000,10000].filter(function(p){return p>price})[0];
+  var got=0,mine=[];
+  function draw(){
+   $("#main").innerHTML='<div class="card"><div class="row"><b>💵 Caixa do Mercado</b><span class="mu">Cliente '+(round+1)+'/3</span></div><p>Compra: <b>'+fmt(price)+'</b></p><p>Cliente pagou com: <b>'+fmt(paid)+'</b></p><h2>Monte o troco:</h2><p>Troco montado: <b>'+fmt(got)+'</b></p><div class="money">'+
+   BILLS.map(function(b,n){return '<button class="m'+(b[0]<100?" c":"")+'" style="background:'+b[1]+'" data-n="'+n+'">'+b[2]+'</button>'}).join("")+'</div><p id="fb" class="mu"></p><div class="row"><button class="btn g" id="clr">Limpar</button><button class="btn" id="ok">Conferir</button></div></div>';
+   document.querySelectorAll(".m").forEach(function(b){b.onclick=function(){got+=BILLS[+b.dataset.n][0];draw()}});
+   $("#clr").onclick=function(){got=0;draw()};
+   $("#ok").onclick=function(){
+    var need=paid-price;
+    if(got===need){sfx(true);earn(12);gain+=12;round++;if(round>=3){$("#main").innerHTML='<div class="card"><h2>🛒 Expediente encerrado!</h2><p>Você deu o troco certo 3 vezes e ganhou '+gain+' moedas.</p><div class="row"><button class="btn" onclick="troco()">Novo turno</button>'+back()+'</div></div>'}else nova()}
+    else{sfx(false);$("#fb").textContent=got>need?"Você devolveu a mais! Quem perde é a loja. 😅":"Ainda falta troco. Dica: troco = valor pago − valor da compra."}
+   };
+  }
+  draw();
+ }
+ nova();
+}
+
+/* ---------- História ---------- */
+function hist(){
+ var P=["uma astronauta curiosa","um dragão com medo de fogo","dois irmãos inventores","uma gata detetive","um robô que sonha"],
+ L=["numa escola flutuante","no fundo do mar","numa floresta de doces","na Lua","dentro de um videogame"],
+ O=["uma chave dourada","um mapa rasgado","um relógio que para o tempo","um ovo misterioso"],
+ X=["precisa salvar a cidade antes do pôr do sol","perdeu a memória","descobre um segredo","precisa fazer um novo amigo"];
+ var cur;
+ function sort(){cur=[pick(P),pick(L),pick(O),pick(X)];$("#ch").innerHTML=['👤 '+cur[0],'📍 '+cur[1],'🎁 '+cur[2],'⚡ '+cur[3]].map(function(t){return '<span class="chip">'+t+'</span>'}).join("")}
+ $("#main").innerHTML='<div class="card"><h2>✨ Fábrica de Histórias</h2><p>Sorteie os ingredientes e escreva sua história (mínimo 150 letras).</p><div class="chips" id="ch"></div><p></p><button class="btn g" id="sr">🎲 Sortear de novo</button><p></p><textarea id="tx" placeholder="Era uma vez..."></textarea><p id="fb" class="mu"></p><div class="row">'+back()+'<button class="btn" id="sv">Concluir história</button></div></div>';
+ sort();$("#sr").onclick=sort;
+ $("#sv").onclick=function(){var n=$("#tx").value.trim().length;
+  if(n<150){$("#fb").textContent="Faltam "+(150-n)+" letras. Capriche nos detalhes! ✍️";return}
+  earn(20);$("#tx").value="";$("#fb").textContent="História incrível! Compartilhe com sua turma. 📚";sort()};
+}
+
+/* ---------- Pixel Art ---------- */
+function pixel(){
+ var cols=["#e63946","#f77f00","#ffd23f","#2a9d8f","#3a86ff","#8338ec","#8d5a2b","#222222","#ffffff"],sel=cols[0],mouse=false,cells=[];
+ var html='<div class="card"><h2>🎨 Pixel Art</h2><p class="mu">Escolha uma cor e pinte. Tente desenhar um bichinho, uma fruta ou um emoji!</p><div class="pal">'+cols.map(function(c,n){return '<button style="background:'+c+'" data-c="'+c+'" class="'+(n?"":"s")+'"></button>'}).join("")+'</div><div class="px" id="px">';
+ for(var k=0;k<100;k++)html+='<div data-k="'+k+'"></div>';
+ html+='</div><div class="row">'+back()+'<button class="btn g" id="cl">Limpar</button><button class="btn" id="fin">Concluir</button></div></div>';
+ $("#main").innerHTML=html;
+ document.querySelectorAll(".pal button").forEach(function(b){b.onclick=function(){sel=b.dataset.c;document.querySelectorAll(".pal button").forEach(function(x){x.classList.remove("s")});b.classList.add("s")}});
+ var px=$("#px");
+ function paint(e){var t=document.elementFromPoint(e.clientX,e.clientY);if(t&&t.parentNode===px)t.style.background=sel}
+ px.onpointerdown=function(e){mouse=true;paint(e)};
+ px.onpointermove=function(e){if(mouse)paint(e)};
+ window.onpointerup=function(){mouse=false};
+ $("#cl").onclick=function(){px.childNodes.forEach(function(d){d.style.background="#fff"})};
+ $("#fin").onclick=function(){var n=0;px.childNodes.forEach(function(d){if(d.style.background&&d.style.background!=="rgb(255, 255, 255)"&&d.style.background!=="#fff")n++});
+  if(n<12){earn(0);var t=$("#toast");t.textContent="Pinte pelo menos 12 quadradinhos!";t.classList.add("on");setTimeout(function(){t.classList.remove("on")},1600);return}
+  earn(8)};
+}
+
+/* ---------- Loja ---------- */
+function loja(){
+ var items=[["🦊",0],["🐱",20],["🐼",30],["🦄",50],["🐉",70],["🚀",90],["🤖",120],["👑",200],
+  ["🐶",10],["🐰",10],["🐹",15],["🐥",15],["🐞",15],["🐸",20],["🐵",25],["🐢",25],["🐝",30],["🐧",35],["🐨",40],["🐻",40],["🦔",45],["🐴",50],["🐯",55],["🦁",60],["🦉",65],["🦋",70],["🐬",80],["🦓",85],["🦒",90],["🐘",100],["🐙",110],["🐳",130],["🦖",150]]
+  .map(function(x,i){return[x[0],x[1],i]}).sort(function(a,b){return a[1]-b[1]||a[2]-b[2]}).map(function(x){return[x[0],x[1]]});
+ var th=[["#6c4cf1","Roxo",0],["#1f9d55","Verde",25],["#e4572e","Laranja",25],["#d6336c","Rosa",40],["#0b7fab","Azul",40],
+  ["#c92a2a","Vermelho",30],["#8e2457","Vinho",50],["#b5179e","Magenta",45],["#8e5bd6","Lilás",35],["#3b4cca","Índigo",40],["#1d4e89","Azul-marinho",50],["#0f8b8d","Turquesa",45],["#148f77","Verde-água",40],["#2b7a3d","Verde-mata",35],["#66771a","Oliva",45],
+  ["#b8860b","Dourado",70],["#b7791f","Mostarda",50],["#a8581c","Caramelo",45],["#6f4430","Chocolate",55],["#e0524a","Coral",40],["#b5472f","Tijolo",40],["#e0509a","Rosa-chiclete",45],["#d6177d","Pink-choque",60],["#2b84d6","Céu",35],["#0a6ea8","Oceano",55],
+  ["#3f4a5a","Grafite",60],["#6a2c70","Ameixa",65],["#0a8f5a","Esmeralda",70],["#d9480f","Pôr do sol",50],["#5f3dc4","Uva",55]];
+ function d(){
+  $("#main").innerHTML='<div class="card"><h2>🛍️ Loja</h2><p class="mu">Você tem 🪙 '+S.coins+'</p><h3>Avatares</h3><div class="grid">'+items.map(function(i){var own=S.owned.indexOf(i[0])>=0;return '<button class="card game" data-a="'+i[0]+'"><span class="e">'+i[0]+'</span><small>'+(S.avatar===i[0]?"Em uso":own?"Usar":"🪙 "+i[1])+'</small></button>'}).join("")+'</div><h3>Cores do site</h3><div class="grid">'+th.map(function(t){var own=S.owned.indexOf(t[0])>=0||t[2]==0;return '<button class="card game" data-t="'+t[0]+'" style="border-color:'+t[0]+'"><b style="color:'+t[0]+'">'+t[1]+'</b><small>'+(S.theme===t[0]?"Em uso":own?"Usar":"🪙 "+t[2])+'</small></button>'}).join("")+'</div><p></p>'+back()+'</div>';
+  document.querySelectorAll("[data-a]").forEach(function(b){b.onclick=function(){buy(b.dataset.a,items.filter(function(i){return i[0]===b.dataset.a})[0][1],"avatar")}});
+  document.querySelectorAll("[data-t]").forEach(function(b){b.onclick=function(){buy(b.dataset.t,th.filter(function(i){return i[0]===b.dataset.t})[0][2],"theme")}});
+ }
+ function buy(id,cost,key){
+  if(S.owned.indexOf(id)<0&&cost>0){if(S.coins<cost){var t=$("#toast");t.textContent="Faltam "+(cost-S.coins)+" moedas. Jogue mais! 🎮";t.classList.add("on");setTimeout(function(){t.classList.remove("on")},1600);return}S.coins-=cost}
+  if(S.owned.indexOf(id)<0)S.owned.push(id);S[key]=id;save();head();d();
+ }
+ d();
+}
+/* ===== 50 jogos ===== */
+var nm=function(q,c,f,s){f=f||function(x){return ""+x};s=s||1;var a=f(c);return{q:q,a:a,o:opts(a,function(){return f(Math.max(0,c+pick([-10,10,-1,1,-2,2,5,-5,-20,20])*s))})}};
+var T=function(b){return function(){var a=rnd(2,12);return nm(a+" × "+b+" = ?",a*b)}};
+var qz=function(t,g,r){return function(){quiz(t,g,r||5)}};
+var fc=function(t,tpl,d){var P=d.split(";").map(function(x){return x.split("=")});return qz(t,function(){var p=pick(P),o=[p[1]];shuf(P).forEach(function(x){if(o.length<4&&o.indexOf(x[1])<0)o.push(x[1])});return{q:tpl.replace("{}",p[0]),a:p[1],o:shuf(o)}})};
+var sq=function(){var s=rnd(2,9),a=rnd(1,20);return nm("Qual é o próximo número? "+[0,1,2,3].map(function(i){return a+i*s}).join(", ")+", ?",a+4*s)};
+var pc=function(){var p=pick([10,25,50]),n=pick([20,40,60,80,100,200]);return nm(p+"% de "+n+" é quanto?",n*p/100)};
+var pe=function(){var l=rnd(3,15),w=rnd(2,10);return nm("Um retângulo mede "+l+" cm por "+w+" cm. Qual é o perímetro?",2*(l+w),function(x){return x+" cm"})};
+var ar=function(){var l=rnd(3,15),w=rnd(2,10);return nm("Um retângulo mede "+l+" cm por "+w+" cm. Qual é a área?",l*w,function(x){return x+" cm²"})};
+var md=function(){var n=rnd(2,9),t=pick([["km","m"],["kg","g"],["L","mL"]]);return nm(n+" "+t[0]+" são quantos "+t[1]+"?",n*1000,function(x){return x+" "+t[1]},100)};
+var hr=function(){var h=rnd(1,10),m=pick([0,15,30,45]),a=pick([30,45,60,75]),t=h*60+m+a;return nm("A viagem começa às "+h+"h"+("0"+m).slice(-2)+" e dura "+a+" minutos. Que horas chega?",t,function(x){return Math.floor(x/60)+"h"+("0"+x%60).slice(-2)},5)};
+var ex=function(){var a=rnd(2,9),b=rnd(2,9),c=rnd(2,9);return nm(a+" + "+b+" × "+c+" = ?",a+b*c)};
+var cu=function(){var a=rnd(2,20)*50,b=rnd(2,20)*50;return nm("Um lanche custa "+fmt(a)+" e um suco "+fmt(b)+". Quanto custam os dois?",a+b,fmt,10)};
+var ds=function(){var p=pick([20,40,60,80,100,200]),d=pick([10,20,25,50]);return nm("Um brinquedo de R$ "+p+",00 está com "+d+"% de desconto. Quanto vai custar?",p*(100-d)/100,function(x){return fmt(x*100)})};
+var mo=function(){var n=rnd(2,9),k=pick([25,50]);return nm("Quantas moedas de "+k+" centavos formam R$ "+n+",00?",n*100/k,function(x){return x+" moedas"})};
+var me=function(){var w=rnd(4,12),s=pick([5,10,15]);return nm("Você guarda R$ "+s+",00 por semana. Quanto terá em "+w+" semanas?",w*s,function(x){return fmt(x*100)},5)};
+var vf="O Sol é uma estrela=V;A Terra é plana=F;Um quadrado tem 4 lados iguais=V;R$ 1,00 tem 100 centavos=V;O Brasil fica na Europa=F;A baleia é um peixe=F;7 × 8 é igual a 54=F;Brasília é a capital do Brasil=V;A Lua produz luz própria=F;A água ferve a 100 °C no nível do mar=V".split(";").map(function(x){return x.split("=")});
+var IN=[["maçã","banana","uva","cenoura"],["cão","gato","coelho","mesa"],["azul","verde","vermelho","cadeira"],["triângulo","quadrado","círculo","lápis"],["Brasil","Peru","Chile","Paris"],["carro","moto","ônibus","banana"]];
+function wr(t,intro,ch,min,rw){return function(){var cur;function sort(){cur=ch.map(function(a){return pick(a)});$("#ch").innerHTML=cur.map(function(x){return '<span class="chip">'+x+'</span>'}).join("")}
+$("#main").innerHTML='<div class="card"><h2>'+t+'</h2><p>'+intro+' (mínimo '+min+' letras)</p><div class="chips" id="ch"></div><p></p><button class="btn g" id="sr">🎲 Sortear</button><p></p><textarea id="tx"></textarea><p id="fb" class="mu"></p><div class="row">'+back()+'<button class="btn" id="sv">Concluir</button></div></div>';sort();$("#sr").onclick=sort;
+$("#sv").onclick=function(){var n=$("#tx").value.trim().length;if(n<min){$("#fb").textContent="Faltam "+(min-n)+" letras. ✍️";return}earn(rw);$("#tx").value="";$("#fb").textContent="Muito criativo!";sort()}}}
+function mem(set){return function(){var c=shuf(set.concat(set)),open=[],found=0,mv=0;
+$("#main").innerHTML='<div class="card"><div class="row"><b>🧠 Memória</b><span id="mv"></span></div><div class="grid" id="mg" style="grid-template-columns:repeat(4,1fr)">'+c.map(function(e,i){return '<button class="card game" data-i="'+i+'" style="font-size:2rem;padding:10px">❓</button>'}).join("")+'</div><p></p>'+back()+'</div>';
+var bs=document.querySelectorAll("#mg button");
+bs.forEach(function(b){b.onclick=function(){var i=+b.dataset.i;if(open.length>1||open.indexOf(i)>=0||b.disabled)return;b.textContent=c[i];open.push(i);if(open.length==2){mv++;$("#mv").textContent=mv+" jogadas";var a=open[0],d=open[1];if(c[a]==c[d]){sfx(true);bs[a].disabled=bs[d].disabled=true;open=[];if(++found==set.length)earn(15)}else{sfx(false);setTimeout(function(){bs[a].textContent=bs[d].textContent="❓";open=[]},800)}}}})}}
+function ordem(){var n=[];while(n.length<5){var x=rnd(1,99);if(n.indexOf(x)<0)n.push(x)}var s=n.slice().sort(function(a,b){return a-b}),k=0;
+$("#main").innerHTML='<div class="card"><h2>🔢 Ordem crescente</h2><p>Toque do menor para o maior.</p><div class="money" id="mg">'+shuf(n).map(function(x){return '<button class="m c">'+x+'</button>'}).join("")+'</div><p id="fb"></p><div class="row">'+back()+'<button class="btn" onclick="ordem()">Outra</button></div></div>';
+document.querySelectorAll("#mg button").forEach(function(b){b.onclick=function(){if(+b.textContent==s[k]){sfx(true);b.disabled=true;b.style.opacity=.4;if(++k==5){earn(10);$("#fb").textContent="Perfeito! 🎉"}}else sfx(false),$("#fb").textContent="Ops, procure um número menor."}})}
+function forca(){var w=pick(["elefante","girafa","escola","planeta","biblioteca","chocolate","amizade","bicicleta"]),got=[],err=0;
+function d(){var s=w.split("").map(function(l){return got.indexOf(l)>=0?l:"_"}).join(" "),won=s.indexOf("_")<0,lost=err>=6;
+$("#main").innerHTML='<div class="card"><h2>🔤 '+(lost?w:s)+'</h2><p>Vidas: '+"❤️".repeat(6-err)+'</p><div class="money">'+"abcdefghijklmnopqrstuvwxyz".split("").map(function(l){return '<button class="m c" '+(got.indexOf(l)>=0||won||lost?"disabled":"")+' data-l="'+l+'">'+l+'</button>'}).join("")+'</div><p>'+(won?"🎉 Você venceu!":lost?"Que pena! Tente outra.":"")+'</p><div class="row">'+back()+'<button class="btn" onclick="forca()">Nova palavra</button></div></div>';
+document.querySelectorAll("[data-l]").forEach(function(b){b.onclick=function(){var l=b.dataset.l;got.push(l);if(w.indexOf(l)<0){err++;sfx(false)}else sfx(true);d();if(err<6&&w.split("").every(function(x){return got.indexOf(x)>=0}))earn(10)}})}d()}
+function festa(){var I=[["🎂 Bolo",3500],["🥟 Salgados",3000],["🥤 Refrigerante",1800],["🎈 Balões",800],["🍬 Doces",2200],["🎵 Música",1500],["🎁 Lembrancinhas",2500],["🍕 Pizza",4000]],sel=[],t=0;
+function d(){t=sel.reduce(function(a,i){return a+I[i][1]},0);$("#main").innerHTML='<div class="card"><h2>🎉 Orçamento da festa</h2><p>Gaste no máximo <b>R$ 100,00</b> e pelo menos R$ 80,00.</p><p>Total: <b>'+fmt(t)+'</b></p><div class="opts">'+I.map(function(x,i){return '<button class="opt'+(sel.indexOf(i)>=0?" ok":"")+'" data-i="'+i+'">'+x[0]+' — '+fmt(x[1])+'</button>'}).join("")+'</div><p id="fb" class="mu"></p><div class="row">'+back()+'<button class="btn" id="ok">Confirmar</button></div></div>';
+document.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){var i=+b.dataset.i,p=sel.indexOf(i);if(p<0)sel.push(i);else sel.splice(p,1);d()}});
+$("#ok").onclick=function(){if(t>10000)sfx(false),$("#fb").textContent="Passou do orçamento! Tire algum item.";else if(t<8000)sfx(false),$("#fb").textContent="Ainda sobra dinheiro. Escolha mais itens.";else{sfx(true);earn(15);$("#fb").textContent="Festa aprovada! 🥳"}}}d()}
+var R=[
+["➕","Mate Rápida","Matemática",math],["✖️","Tabuada do 6","Matemática",qz("Tabuada do 6",T(6))],["✖️","Tabuada do 7","Matemática",qz("Tabuada do 7",T(7))],["✖️","Tabuada do 8","Matemática",qz("Tabuada do 8",T(8))],["✖️","Tabuada do 9","Matemática",qz("Tabuada do 9",T(9))],
+["🔁","Sequências","Matemática",qz("Sequências",sq)],["％","Porcentagem","Matemática",qz("Porcentagem",pc)],["📏","Perímetro","Matemática",qz("Perímetro",pe)],["🟦","Área","Matemática",qz("Área",ar)],["⚖️","Medidas","Matemática",qz("Medidas",md)],["⏰","Horas e minutos","Matemática",qz("Horas",hr)],["🧮","Expressões","Matemática",qz("Expressões",ex)],
+["💵","Caixa do Mercado","Dinheiro",troco],["🛒","Quanto custa?","Dinheiro",qz("Quanto custa?",cu)],["🏷️","Desconto","Dinheiro",qz("Desconto",ds)],["🪙","Moedas","Dinheiro",qz("Moedas",mo)],["🐷","Mesada","Dinheiro",qz("Mesada",me)],["🎉","Orçamento da festa","Dinheiro",festa],
+["📖","Mestre das Palavras","Português",port],["🟰","Sinônimos","Português",fc("Sinônimos","Qual é o sinônimo de “{}”?","feliz=alegre;rápido=veloz;grande=enorme;bonito=belo;casa=lar;medo=pavor;cansado=exausto;pequeno=mínimo;inteligente=esperto")],
+["↔️","Antônimos","Português",fc("Antônimos","Qual é o antônimo de “{}”?","alto=baixo;claro=escuro;quente=frio;rico=pobre;doce=amargo;cheio=vazio;forte=fraco;novo=velho;feliz=triste;dia=noite")],
+["👥","Plural","Português",fc("Plural","Qual é o plural de “{}”?","animal=animais;papel=papéis;pão=pães;limão=limões;mão=mãos;lápis=lápis;flor=flores;jornal=jornais;cidadão=cidadãos;avião=aviões")],
+["👩","Feminino","Português",fc("Feminino","Qual é o feminino de “{}”?","leão=leoa;ator=atriz;rei=rainha;professor=professora;galo=galinha;cavalo=égua;poeta=poetisa;boi=vaca;homem=mulher")],
+["🔹","Diminutivo","Português",fc("Diminutivo","Qual é o diminutivo de “{}”?","casa=casinha;livro=livrinho;pé=pezinho;flor=florzinha;pão=pãozinho;cão=cãozinho;mãe=mãezinha;bola=bolinha")],
+["🐝","Coletivos","Português",fc("Coletivos","Como se chama o conjunto de {}?","abelhas=colmeia;lobos=alcateia;peixes=cardume;músicos=orquestra;estrelas=constelação;livros=biblioteca;ovelhas=rebanho;alunos=turma")],
+["🎵","Rimas","Português",fc("Rimas","Qual palavra rima com “{}”?","gato=prato;pão=mão;bola=escola;rei=lei;luz=cruz;fada=espada;mar=lugar;flor=amor")],["🔤","Forca","Português",forca],
+["🪐","Planetas","Ciências",fc("Planetas","Qual planeta? {}","Planeta Vermelho=Marte;Maior planeta=Júpiter;Planeta dos anéis=Saturno;Mais próximo do Sol=Mercúrio;Nosso planeta=Terra;Mais quente=Vênus;Mais distante do Sol=Netuno")],
+["🫀","Corpo humano","Ciências",fc("Corpo humano","Quem é? {}","Bombeia o sangue=Coração;Usamos para respirar=Pulmões;Controla o corpo=Cérebro;Começa a digestão=Estômago;Sustenta o corpo=Esqueleto;Usamos para enxergar=Olhos;Filtra o sangue=Rins")],
+["🐸","Classe dos animais","Ciências",fc("Animais","Qual é a classe do animal: {}?","Sapo=Anfíbio;Cobra=Réptil;Águia=Ave;Baleia=Mamífero;Tubarão=Peixe;Morcego=Mamífero;Jacaré=Réptil;Pinguim=Ave;Salamandra=Anfíbio")],
+["♻️","Reciclagem","Ciências",fc("Reciclagem","Em qual lixeira vai: {}?","Papel=Azul;Plástico=Vermelha;Vidro=Verde;Metal=Amarela;Resto de comida=Marrom;Madeira=Preta")],
+["🌱","Partes da planta","Ciências",fc("Plantas","Qual parte da planta? {}","Absorve água=Raiz;Sustenta a planta=Caule;Faz a fotossíntese=Folha;Dá origem ao fruto=Flor;Contém as sementes=Fruto")],
+["🏙️","Capitais","Geografia e História",fc("Capitais","Qual é a capital de {}?","Acre=Rio Branco;Bahia=Salvador;Ceará=Fortaleza;Goiás=Goiânia;Minas Gerais=Belo Horizonte;Pará=Belém;Paraná=Curitiba;Pernambuco=Recife;Rio Grande do Sul=Porto Alegre;Amazonas=Manaus;Santa Catarina=Florianópolis;Brasil=Brasília")],
+["🗺️","Estados e regiões","Geografia e História",fc("Regiões","Em qual região fica {}?","Bahia=Nordeste;Pará=Norte;Paraná=Sul;Goiás=Centro-Oeste;São Paulo=Sudeste;Amazonas=Norte;Ceará=Nordeste;Rio Grande do Sul=Sul;Mato Grosso=Centro-Oeste;Minas Gerais=Sudeste")],
+["🌍","Continentes","Geografia e História",fc("Continentes","Em qual continente fica {}?","Brasil=América do Sul;Egito=África;Japão=Ásia;França=Europa;Austrália=Oceania;Canadá=América do Norte;Índia=Ásia;Argentina=América do Sul;Nigéria=África")],
+["🏛️","História do Brasil","Geografia e História",fc("História","Em que ano ocorreu: {}?","Chegada de Cabral=1500;Independência do Brasil=1822;Abolição da escravatura=1888;Proclamação da República=1889;Inauguração de Brasília=1960;Primeira Copa do Mundo vencida pelo Brasil=1958")],
+["🏺","Números romanos","Geografia e História",fc("Romanos","Quanto vale o número romano {}?","V=5;X=10;L=50;C=100;IX=9;XIV=14;XX=20;XL=40;D=500;XXV=25")],
+["🌈","Cores em inglês","Inglês",fc("Colors","Como se diz “{}” em português?","red=vermelho;blue=azul;green=verde;yellow=amarelo;black=preto;white=branco;purple=roxo;orange=laranja;pink=rosa;brown=marrom")],
+["🐶","Animais em inglês","Inglês",fc("Animals","Como se diz “{}” em português?","dog=cachorro;cat=gato;bird=pássaro;fish=peixe;horse=cavalo;cow=vaca;rabbit=coelho;monkey=macaco;duck=pato;pig=porco")],
+["🔟","Números em inglês","Inglês",fc("Numbers","Qual número é “{}”?","one=1;two=2;three=3;four=4;five=5;six=6;seven=7;eight=8;nine=9;ten=10;twenty=20;fifteen=15;thirty=30")],
+["🐾","Memória dos animais","Lógica",mem(["🐶","🐱","🐼","🦁","🐸","🐵","🐰","🦊"])],["🍓","Memória das frutas","Lógica",mem(["🍎","🍌","🍇","🍓","🍉","🍍","🍒","🥝"])],
+["✅","Verdadeiro ou falso","Lógica",qz("V ou F",function(){var p=pick(vf);return{q:p[0]+"?",a:p[1]=="V"?"Verdadeiro":"Falso",o:["Verdadeiro","Falso"]}},4)],
+["🔢","Ordem crescente","Lógica",ordem],["🕵️","O intruso","Lógica",qz("O intruso",function(){var g=pick(IN);return{q:"Qual é o intruso?",a:g[3],o:shuf(g)}})],
+["✨","Fábrica de Histórias","Criatividade",hist],["🎨","Pixel Art","Criatividade",pixel],
+["🦸","Super-herói","Criatividade",wr("🦸 Crie um super-herói","Dê um nome e descreva seu herói.",[["Poder: voar","Poder: invisibilidade","Poder: super força","Poder: falar com animais","Poder: viajar no tempo"],["Fraqueza: cócegas","Fraqueza: sono","Fraqueza: medo do escuro","Fraqueza: doces"],["Missão: salvar o planeta","Missão: proteger a floresta","Missão: ajudar a escola"]],120,15)],
+["💡","Inventor","Criatividade",wr("💡 Invente uma máquina","Desenhe com palavras como ela funciona.",[["Problema: mochila pesada","Problema: fila da cantina","Problema: esquecer a lição","Problema: bagunça no quarto"],["Material: papelão","Material: garrafas PET","Material: ímãs","Material: engrenagens"]],120,15)],
+["💌","Carta para o futuro","Criatividade",wr("💌 Carta para o futuro","Escreva para você mesmo.",[["Para você aos 20 anos","Para você aos 40 anos"],["Conte sobre sua família","Conte seu maior sonho","Conte sobre seu melhor amigo"]],150,15)]
+];
+function home(){head();var cs=[],h="";R.forEach(function(g){if(cs.indexOf(g[2])<0)cs.push(g[2])});
+cs.forEach(function(c){h+='<h2>'+c+'</h2><div class="grid">'+R.map(function(g,i){return g[2]==c?'<button class="card game" onclick="playGame('+i+')"><span class="e">'+g[0]+'</span><b>'+g[1]+'</b></button>':""}).join("")+'</div>'});
+$("#main").innerHTML='<p class="mu"><b>'+R.length+' jogos!</b> Ganhe moedas e gaste na <a href="#" onclick="loja();return false" style="color:var(--ac);font-weight:bold">Loja 🛍️</a></p>'+h}
+var CC={"Jogos criados":["#14b8a6","#99f6e4"],"Matemática":["#7c5cff","#c4b5fd"],"Dinheiro":["#22c55e","#bbf7d0"],"Português":["#ff6b4a","#ffd0a8"],"Ciências":["#0ea5e9","#a5f3fc"],"Geografia e História":["#e0902f","#fde68a"],"Inglês":["#ec4899","#fbcfe8"],"Lógica":["#6366f1","#bae6fd"],"Criatividade":["#f59e0b","#fef08a"],"Artes":["#e11d74","#fda4af"]};
+var ST=["🦖","🐙","🦋","🐢","🦉","🐬","🦜","🐝","🐞","🦈","🐘","🦒","🐧","🦔","🐳","🦩","🦥","🐿️","🦚","🐊"];
+function album(){S.stk=S.stk||[];$("#main").innerHTML='<div class="card"><h2>🎴 Álbum de figurinhas</h2><p class="mu">Pacotinho: 🪙 10. A figurinha é sempre nova! ('+S.stk.length+'/'+ST.length+')</p><div class="grid" style="grid-template-columns:repeat(5,1fr)">'+ST.map(function(s){return '<div class="card" style="text-align:center;font-size:1.8rem;padding:8px">'+(S.stk.indexOf(s)>=0?s:"❔")+'</div>'}).join("")+'</div><p id="fb"></p><div class="row">'+back()+'<button class="btn" id="bu">Abrir pacotinho</button></div></div>';
+$("#bu").onclick=function(){var f=ST.filter(function(s){return S.stk.indexOf(s)<0});if(!f.length){$("#fb").textContent="Álbum completo! 🏆";return}if(S.coins<10){$("#fb").textContent="Faltam "+(10-S.coins)+" moedas.";return}S.coins-=10;S.stk.push(pick(f));save();head();album();if(S.stk.length==ST.length)earn(100)}}
+var PETS=[
+["Pintinho","🥚🐣🐥🐔🦚"],["Dragão","🥚🦎🐊🐲🐉"],["Dinossauro","🥚🦎🦕🦖👑"],["Borboleta","🥚🐛🐝🦋🧚"],["Tartaruga do mar","🥚🐢🐠🐬🐋"],
+["Gatinho","🥚🐱🐈🦁🐯"],["Cachorrinho","🥚🐶🐕🐺🦊"],["Coelhinho","🥚🐰🐇🦌🦄"],["Pinguim","🥚🐧🐧🦆🦢"],["Coruja","🥚🐤🦉🦅🔥"],
+["Unicórnio","🥚🐴🐎🦄🌈"],["Fênix","🥚🐦🦜🦩🔥"],["Robô","🥚⚙️🤖🦾🛸"],["Alienígena","🥚👽👾🛸🌌"],["Fantasma","🥚👻🎃💀🧛"],
+["Sapinho","🥚🐸🐸🐢🐊"],["Peixinho","🥚🐟🐠🦈🐋"],["Polvo","🥚🦑🐙🦀🦞"],["Abelhinha","🥚🐝🐝🍯👑"],["Macaquinho","🥚🐵🐒🦍🦧"],
+["Ratinho","🥚🐭🐹🐻🐼"],["Árvore mágica","🥚🌱🌿🌳🍎"],["Estrelinha","🥚⭐🌟💫🌞"],["Mago","🥚🧒🧙🔮🏰"],["Cobrinha","🥚🐍🦎🐲🔥"]
+].map(function(p){return[p[0],p[1].match(/\p{Extended_Pictographic}️?/gu)]});
+function petPick(){
+ $("#main").innerHTML='<div class="card" style="text-align:center"><h2>🥚 Escolha seu ovo</h2><p class="mu">São 25 bichinhos diferentes! Cada um evolui em 5 fases. Toque para chocar o seu.</p><div class="grid" style="grid-template-columns:repeat(3,1fr)">'+PETS.map(function(p,i){return '<button class="card game" data-v="'+i+'"><span class="e">'+p[1][1]+'</span><small>'+p[0]+'</small></button>'}).join("")+'</div><p></p>'+back()+'</div>';
+ document.querySelectorAll("[data-v]").forEach(function(b){b.onclick=function(){S.pet={xp:0,v:+b.dataset.v};save();pet()}});
+}
+function pet(){S.pet=S.pet||{xp:0};if(S.pet.v==null&&S.pet.xp>0){S.pet.v=0;save()}
+if(S.pet.v==null)return petPick();
+var V=PETS[S.pet.v],E=V[1],T=[0,15,40,80,150],lv=0;T.forEach(function(t,i){if(S.pet.xp>=t)lv=i});var nx=T[lv+1];
+$("#main").innerHTML='<div class="card" style="text-align:center"><h2>🐣 Meu bichinho: '+V[0]+'</h2><div class="petbig">'+E[lv]+'</div><p>'+(nx?'Faltam '+(nx-S.pet.xp)+' pontos para evoluir':'Totalmente crescido! 🏆')+'</p><div class="bar"><i style="width:'+(nx?(S.pet.xp-T[lv])/(nx-T[lv])*100:100)+'%"></i></div><p class="mu">Fase '+(lv+1)+' de 5: '+E.join(" → ")+'</p><p id="fb" class="mu"></p><div class="row">'+back()+(nx?'<button class="btn" id="fd">Dar comida (🪙 5)</button>':'')+'<button class="btn g" id="nw">'+(nx?'Trocar de ovo':'Novo ovo')+'</button></div></div>';
+if(nx)$("#fd").onclick=function(){if(S.coins<5){$("#fb").textContent="Sem moedas! Jogue um pouco. 🎮";return}S.coins-=5;var ox=S.pet.xp;S.pet.xp+=5;save();head();pet();if(T.some(function(t){return t>ox&&t<=S.pet.xp}))party()};
+$("#nw").onclick=function(){if(nx&&!confirm("Trocar de ovo? Seu bichinho atual volta ao começo."))return;S.pet={xp:0};save();petPick()}}
+function banco(){var b=S.bank=S.bank||{v:0,t:Date.now()},d=Math.floor((Date.now()-b.t)/864e5);if(d>0){b.v=Math.floor(b.v*Math.pow(1.1,d));b.t+=d*864e5;save()}
+$("#main").innerHTML='<div class="card"><h2>🏦 Banco das Moedas</h2><p>Guarde moedas e elas <b>rendem 10% por dia</b> (juros compostos). Volte amanhã!</p><p>Saldo guardado: <b>🪙 '+b.v+'</b></p><p class="mu">Se deixar 7 dias, vira cerca de 🪙 '+Math.floor(b.v*Math.pow(1.1,7))+'.</p><p id="fb" class="mu"></p><div class="row"><button class="btn" data-d="10">Guardar 10</button><button class="btn" data-d="50">Guardar 50</button><button class="btn g" id="sq">Sacar tudo</button></div><p></p>'+back()+'</div>';
+document.querySelectorAll("[data-d]").forEach(function(x){x.onclick=function(){var n=+x.dataset.d;if(S.coins<n){$("#fb").textContent="Moedas insuficientes.";return}if(b.v==0)b.t=Date.now();S.coins-=n;b.v+=n;save();head();banco()}});
+$("#sq").onclick=function(){S.coins+=b.v;b.v=0;save();head();banco()}}
+/* ===== efeitos sonoros ===== */
+var AX,MG,sndOn=S.snd!==false;
+function tone(f,t0,d,ty,v){var o=AX.createOscillator(),g=AX.createGain(),t=AX.currentTime+t0;o.type=ty||"sine";o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||1,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(MG);o.start(t);o.stop(t+d+.05)}
+function sfx(ok){try{fx(ok)}catch(e){}if(!sndOn)return;try{if(!AX){AX=new(window.AudioContext||window.webkitAudioContext)();MG=AX.createGain();MG.gain.value=2.5;var cp=AX.createDynamicsCompressor();cp.threshold.value=-6;cp.ratio.value=12;MG.connect(cp);cp.connect(AX.destination)}if(AX.state=="suspended")AX.resume();
+if(ok){tone(660,0,.18);tone(880,.12,.18);tone(1320,.24,.3)}else{tone(200,0,.25,"sawtooth",.8);tone(140,.18,.4,"sawtooth",.8)}}catch(e){}}
+function musTog(){sndOn=!sndOn;S.snd=sndOn;save();$("#mu").textContent=sndOn?"🔊":"🔇";if(sndOn)sfx(true)}
+$("#mu").textContent=sndOn?"🔊":"🔇";
+/* ===== +100 jogos ===== */
+var dg=function(d){return rnd(Math.pow(10,d-1),Math.pow(10,d)-1)},rf=function(x){return fmt(Math.round(x*100))};
+var mM=function(e,n,g){return[e,n,"Matemática",qz(n,g)]},mD=function(e,n,g){return[e,n,"Dinheiro",qz(n,g)]};
+var F=function(e,n,c,t,d){return[e,n,c,fc(n,t,d)]};
+var W=function(e,n,i,ch,m){return[e,n,"Criatividade",wr(e+" "+n,i,ch,m||100,12)]};
+var VQ=function(n,s){var P=s.split(";").map(function(x){return x.split("=")});return["✅",n,"Lógica",qz(n,function(){var p=pick(P);return{q:p[0]+"?",a:p[1]=="V"?"Verdadeiro":"Falso",o:["Verdadeiro","Falso"]}},4)]};
+var R2=[];
+[2,3,4,5,10,11,12].forEach(function(n){R2.push(mM("✖️","Tabuada do "+n,T(n)))});
+[2,3,4,5,6,7,8,9].forEach(function(n){R2.push(mM("➗","Divisão por "+n,function(){var c=rnd(2,12);return nm(c*n+" ÷ "+n+" = ?",c)}))});
+[2,3].forEach(function(k,i){R2.push(mM("👯",["Dobro","Triplo"][i],function(){var a=rnd(5,60);return nm("Qual é o "+["dobro","triplo"][i]+" de "+a+"?",a*k)}))});
+R2.push(mM("🌓","Metade",function(){var a=rnd(3,50)*2;return nm("Qual é a metade de "+a+"?",a/2)}));
+[2,3,4].forEach(function(d){
+R2.push(mM("➕","Somas de "+d+" dígitos",function(){var a=dg(d),b=dg(d);return nm(a+" + "+b+" = ?",a+b,0,Math.pow(10,d-1))}));
+R2.push(mM("➖","Subtrações de "+d+" dígitos",function(){var a=dg(d),b=dg(d),t;if(a<b){t=a;a=b;b=t}return nm(a+" − "+b+" = ?",a-b,0,Math.pow(10,d-1))}))});
+[3,4,5].forEach(function(d){R2.push(mM("🍕","Fração 1/"+d,function(){var n=d*rnd(2,12);return nm("1/"+d+" de "+n+" = ?",n/d)}))});
+[10,25,50].forEach(function(p){R2.push(mM("💯",p+"% de um número",function(){var n=pick([20,40,60,80,100,200]);return nm(p+"% de "+n+" = ?",n*p/100)}))});
+[3,4,6,7].forEach(function(n){R2.push(mM("🔢","Múltiplos de "+n,function(){var c=n*rnd(2,12);return{q:"Qual número é múltiplo de "+n+"?",a:""+c,o:opts(""+c,function(){var x=rnd(10,99);return ""+(x%n?x:x+1)})}}))});
+R2.push(mM("↔️","Antes e depois",function(){var n=rnd(100,9999),s=rnd(0,1);return nm("Qual é o "+(s?"sucessor":"antecessor")+" de "+n+"?",n+(s?1:-1),0,1)}));
+R2.push(mM("🎯","Arredondar",function(){var n=rnd(11,98);if(n%10==5)n++;return nm("Arredondando "+n+" para a dezena mais próxima, temos?",Math.round(n/10)*10,0,10)}));
+R2.push(mM("⬛","Quadrados",function(){var n=rnd(2,12);return nm(n+" × "+n+" = ?",n*n)}));
+R2.push(mM("🔟","Vezes 10, 100, 1000",function(){var k=pick([10,100,1000]),n=rnd(2,99);return nm(n+" × "+k+" = ?",n*k,0,k/10)}));
+R2.push(mD("🪙","Reais e centavos",function(){var r=rnd(2,20);return nm("R$ "+r+",00 equivale a quantos centavos?",r*100,function(x){return x+" centavos"},10)}));
+R2.push(mD("🧾","Troco mental",function(){var p=rnd(3,95)*10,g=Math.ceil((p+1)/1000)*1000;return nm("Você pagou "+fmt(g)+" por uma compra de "+fmt(p)+". Qual é o troco?",g-p,fmt,10)}));
+[3,5,10].forEach(function(n){R2.push(mD("🍦","Preço de "+n+" picolés",function(){var p=rnd(2,15)*50;return nm("Cada picolé custa "+fmt(p)+". Quanto custam "+n+"?",p*n,fmt,10)}))});
+R2.push(mD("📈","Lucro",function(){var a=rnd(2,20)*100,b=a+rnd(1,10)*100;return nm("Comprou por "+fmt(a)+" e vendeu por "+fmt(b)+". Qual foi o lucro?",b-a,fmt,50)}));
+R2.push(mD("💳","Parcelas",function(){var n=pick([2,4,5,10]),p=rnd(2,20)*10;return nm("Uma bicicleta de R$ "+p*n+",00 em "+n+" parcelas iguais. Quanto é cada parcela?",p,rf,5)}));
+R2.push(mD("🏦","Juros de 10%",function(){var v=pick([100,200,500]);return nm("Você guardou R$ "+v+",00 e rendeu 10%. Quanto tem agora?",v*1.1,rf)}));
+R2.push(mD("🎮","Quanto falta?",function(){var g=rnd(5,20)*10,h=rnd(1,g/10-1)*10;return nm("Um jogo custa R$ "+g+",00 e você tem R$ "+h+",00. Quanto falta?",g-h,rf,5)}));
+R2.push(mD("✂️","Metade do preço",function(){var p=rnd(2,20)*10;return nm("Metade de "+fmt(p*100)+" é quanto?",p/2,rf,5)}));
+R2.push(F("🦜","Animais das cédulas","Dinheiro","Qual animal aparece na cédula de {}?","R$ 2=Tartaruga;R$ 5=Garça;R$ 10=Arara;R$ 20=Mico-leão-dourado;R$ 50=Onça-pintada;R$ 100=Garoupa;R$ 200=Lobo-guará"));
+R2.push(
+F("🔤","Sílabas","Português","Quantas sílabas tem “{}”?","borboleta=4;casa=2;elefante=3;pé=1;chocolate=3;biblioteca=4;computador=4;lua=2"),
+F("🏠","Aumentativo","Português","Qual é o aumentativo de “{}”?","casa=casarão;gato=gatão;livro=livrão;pé=pezão;boca=bocão;nariz=narigão"),
+F("🅰️","Artigos","Português","Qual artigo combina com “{}”?","casa=a;livro=o;flor=a;carro=o;mesa=a;lápis=o;janela=a;sol=o"),
+F("🏷️","Classes de palavras","Português","“{}” é qual classe de palavra?","correr=Verbo;bonito=Adjetivo;mesa=Substantivo;rapidamente=Advérbio;cantar=Verbo;feliz=Adjetivo;cidade=Substantivo;devagar=Advérbio"),
+F("⌛","Tempos verbais","Português","Em que tempo está: {}?","Eu comi=Passado;Eu como=Presente;Eu comerei=Futuro;Ele cantou=Passado;Ele canta=Presente;Ele cantará=Futuro"),
+F("🤔","Mas ou mais?","Português","Complete: {}","Quero ___ suco=mais;Tentei, ___ não consegui=mas;Preciso de ___ tempo=mais;Gosto de bolo, ___ não de pudim=mas"),
+F("🐶","Vozes dos animais","Português","Qual é a voz do(a) {}?","cachorro=latido;gato=miado;vaca=mugido;cavalo=relincho;leão=rugido;porco=grunhido;abelha=zumbido"),
+F("👷","Profissões","Português","Quem {}?","cuida dos dentes=Dentista;apaga incêndios=Bombeiro;dá aulas=Professor;constrói casas=Pedreiro;cuida de doentes=Médico;pilota aviões=Piloto;faz pão=Padeiro"),
+F("✂️","Abreviações","Português","O que significa “{}”?","Av.=Avenida;Dr.=Doutor;Sr.=Senhor;Prof.=Professor;Pág.=Página;Tel.=Telefone;R.=Rua"),
+F("❓","Pontuação","Português","Qual sinal? {}","Termina uma pergunta=Interrogação;Mostra surpresa=Exclamação;Termina a frase=Ponto final;Separa itens=Vírgula;Anuncia uma lista=Dois-pontos"),
+F("🧊","Estados da matéria","Ciências","Qual estado físico? {}","Gelo=Sólido;Água da torneira=Líquido;Vapor=Gasoso;Pedra=Sólido;Suco=Líquido;Ar=Gasoso"),
+F("🥗","Quem come o quê","Ciências","O animal que {} é:","come só plantas=Herbívoro;come só carne=Carnívoro;come de tudo=Onívoro"),
+F("👃","Os sentidos","Ciências","Qual órgão do sentido? {}","Visão=Olhos;Audição=Ouvidos;Olfato=Nariz;Paladar=Língua;Tato=Pele"),
+F("🌧️","Ciclo da água","Ciências","Como se chama: {}?","Água vira vapor=Evaporação;Vapor vira gotas=Condensação;Chuva caindo=Precipitação"),
+F("⚡","Energias","Ciências","Qual energia vem do(a) {}?","Sol=Solar;Vento=Eólica;Água dos rios=Hidrelétrica;Lixo orgânico=Biomassa"),
+F("🥕","Alimentos","Ciências","O que há de bom em: {}?","Laranja=Vitamina C;Cenoura=Vitamina A;Leite=Cálcio;Carne=Proteína;Pão=Carboidrato;Óleo=Gordura"),
+F("🦴","Ossos","Ciências","Qual é? {}","Protege o cérebro=Crânio;Protege o coração=Costelas;Osso da coxa=Fêmur;Une os ossos=Articulação"),
+F("🐪","Habitats","Ciências","Onde vive: {}?","Camelo=Deserto;Urso-polar=Polo Norte;Peixe=Água;Macaco=Floresta;Pinguim=Antártida;Onça=Floresta"),
+F("🗼","Países e capitais","Geografia e História","Qual é a capital de {}?","França=Paris;Itália=Roma;Japão=Tóquio;Argentina=Buenos Aires;Portugal=Lisboa;Espanha=Madri;Egito=Cairo;Chile=Santiago;Alemanha=Berlim"),
+F("🌳","Biomas","Geografia e História","Qual bioma? {}","Maior floresta do mundo=Amazônia;Maior planície alagada=Pantanal;Clima semiárido=Caatinga;Campos do sul=Pampa;Savana brasileira=Cerrado;Floresta do litoral=Mata Atlântica"),
+F("🌊","Oceanos","Geografia e História","Qual oceano? {}","Maior oceano=Pacífico;Banha o litoral brasileiro=Atlântico;Perto do Polo Norte=Ártico;Entre África e Austrália=Índico"),
+F("🧭","Pontos cardeais","Geografia e História","Qual direção? {}","Onde o sol nasce=Leste;Onde o sol se põe=Oeste;Rumo ao Polo Norte=Norte;Rumo ao Polo Sul=Sul"),
+F("👑","Personagens da História","Geografia e História","Quem foi? {}","Navegador que chegou em 1500=Pedro Álvares Cabral;Proclamou a Independência=Dom Pedro I;Assinou a Lei Áurea=Princesa Isabel;Fundou Brasília=Juscelino Kubitschek;Líder de Palmares=Zumbi"),
+F("📅","Feriados","Geografia e História","O que se comemora em {}?","7 de setembro=Independência;21 de abril=Tiradentes;12 de outubro=Nossa Senhora Aparecida;15 de novembro=Proclamação da República;25 de dezembro=Natal;1º de maio=Dia do Trabalho"),
+F("🏙️","Mais capitais","Geografia e História","Qual é a capital de {}?","Maranhão=São Luís;Piauí=Teresina;Rio Grande do Norte=Natal;Paraíba=João Pessoa;Alagoas=Maceió;Sergipe=Aracaju;Mato Grosso=Cuiabá;Mato Grosso do Sul=Campo Grande;Espírito Santo=Vitória;Tocantins=Palmas"),
+F("🌐","Hemisférios","Geografia e História","O que divide: {}?","Linha do Equador=Hemisférios Norte e Sul;Meridiano de Greenwich=Hemisférios Leste e Oeste"),
+F("🏆","Recordes do mundo","Geografia e História","Qual é? {}","Maior país do mundo=Rússia;Maior país da América do Sul=Brasil;Menor continente=Oceania;Continente mais frio=Antártida;Maior deserto quente=Saara"),
+F("🍎","Frutas em inglês","Inglês","Como se diz “{}” em português?","apple=maçã;grape=uva;orange=laranja;strawberry=morango;watermelon=melancia;lemon=limão;pineapple=abacaxi"),
+F("👨‍👩‍👧","Família em inglês","Inglês","Como se diz “{}” em português?","mother=mãe;father=pai;brother=irmão;sister=irmã;grandmother=avó;grandfather=avô;uncle=tio;aunt=tia"),
+F("📆","Dias em inglês","Inglês","Como se diz “{}” em português?","Monday=segunda-feira;Tuesday=terça-feira;Wednesday=quarta-feira;Thursday=quinta-feira;Friday=sexta-feira;Saturday=sábado;Sunday=domingo"),
+F("🎒","Escola em inglês","Inglês","Como se diz “{}” em português?","book=livro;pencil=lápis;desk=carteira;teacher=professor;eraser=borracha;backpack=mochila;notebook=caderno;ruler=régua"),
+F("🖐️","Corpo em inglês","Inglês","Como se diz “{}” em português?","head=cabeça;hand=mão;foot=pé;eye=olho;nose=nariz;mouth=boca;arm=braço;leg=perna"),
+F("🛋️","Casa em inglês","Inglês","Como se diz “{}” em português?","house=casa;door=porta;window=janela;kitchen=cozinha;bedroom=quarto;bathroom=banheiro;table=mesa;chair=cadeira"),
+F("👋","Cumprimentos em inglês","Inglês","Como se diz “{}” em português?","Good morning=Bom dia;Good night=Boa noite;Thank you=Obrigado;Please=Por favor;Goodbye=Tchau;Hello=Olá;Sorry=Desculpe"),
+["🚗","Memória dos transportes","Lógica",mem(["🚗","🚲","🚌","✈️","🚢","🚂","🛵","🚁"])],
+["⚽","Memória dos esportes","Lógica",mem(["⚽","🏀","🎾","🏐","🏈","🏓","🥊","⛳"])],
+["🚀","Memória do espaço","Lógica",mem(["🌞","🌙","⭐","🪐","🚀","🌍","☄️","🛸"])],
+["🍔","Memória das comidas","Lógica",mem(["🍕","🍔","🍟","🌭","🍩","🍪","🍰","🍦"])],
+["⛈️","Memória do tempo","Lógica",mem(["☀️","🌧️","⛈️","❄️","🌈","🌪️","💨","☁️"])],
+VQ("V ou F: Ciências","O gelo é água no estado sólido=V;A Terra gira em torno do Sol=V;Os peixes respiram com pulmões=F;O coração bombeia o sangue=V;As plantas fazem fotossíntese=V;O Sol gira em volta da Terra=F;A Lua é um planeta=F;O vapor é um gás=V"),
+VQ("V ou F: Geografia","O Brasil tem 26 estados e o Distrito Federal=V;O Rio Amazonas fica na África=F;A capital do Brasil é o Rio de Janeiro=F;O Sol nasce no leste=V;A Antártida é um continente=V;O Oceano Pacífico é o maior oceano=V;O Brasil fica na América do Norte=F;O Pantanal fica no Centro-Oeste=V"),
+VQ("V ou F: Matemática","Todo número par é divisível por 2=V;100 é maior que 1.000=F;1/2 é igual a 50%=V;O triângulo tem 4 lados=F;9 × 9 é 81=V;O número 15 é par=F;R$ 2,50 é maior que R$ 2,05=V;Um ângulo reto mede 90 graus=V"),
+W("🍳","Receita maluca","Invente uma receita absurda e escreva o modo de preparo.",[["Ingrediente: tijolo de chocolate","Ingrediente: nuvem de algodão","Ingrediente: sapo de goma"],["Prato: sopa","Prato: bolo","Prato: pizza"]]),
+W("🧳","Diário de viagem","Conte o primeiro dia da sua viagem.",[["Destino: Lua","Destino: Egito","Destino: fundo do mar","Destino: Amazônia"],["Transporte: foguete","Transporte: balão","Transporte: submarino"]]),
+W("📰","Notícia de jornal","Escreva a matéria com título e detalhes.",[["Notícia: gato eleito prefeito","Notícia: escola ganha piscina","Notícia: chuva de balas de goma"]]),
+W("🪶","Poema rimado","Escreva versos que rimem.",[["Tema: amizade","Tema: o mar","Tema: a chuva","Tema: minha família"]],80),
+W("📣","Propaganda","Crie um anúncio que convença todo mundo.",[["Produto: tênis voador","Produto: sorvete que não derrete","Produto: mochila mágica"]]),
+W("🦉","Mascote da escola","Dê nome e conte a história do mascote.",[["Animal: coruja","Animal: tigre","Animal: golfinho"],["Cor: azul","Cor: verde","Cor: laranja"]]),
+W("🪐","Planeta novo","Descreva o planeta que você descobriu.",[["Planeta: cheio de doces","Planeta: só de água","Planeta: só de música"]]),
+W("🍽️","Meu restaurante","Crie o cardápio com preços em reais.",[["Tipo: pizzaria","Tipo: sorveteria","Tipo: restaurante espacial"]]),
+W("🧩","Adivinhas","Invente 3 adivinhas e dê as respostas.",[["Tema: animal","Tema: fruta","Tema: objeto da escola"]],80));
+/* ===== mais jogos ===== */
+R2.push(mM("⚖️","Maior ou menor",function(){var a=rnd(100,999),b=rnd(100,999),m=Math.max(a,b);return{q:"Qual é o maior número: "+a+" ou "+b+"?",a:""+m,o:opts(""+m,function(){return ""+rnd(100,999)})}}));
+R2.push(mM("🔀","Par ou ímpar",function(){var n=rnd(10,99);return{q:n+" é par ou ímpar?",a:n%2?"Ímpar":"Par",o:["Par","Ímpar","Nenhum","Os dois"]}}));
+R2.push(mM("📏","Perímetro do quadrado",function(){var l=rnd(2,12);return nm("Um quadrado tem lados de "+l+" cm. Qual é o perímetro?",4*l)}));
+R2.push(mM("🕒","Horas e minutos",function(){var h=rnd(1,5),m=pick([15,30,45]);return nm("Quantos minutos têm "+h+" hora"+(h>1?"s":"")+" e "+m+" minutos?",h*60+m,0,15)}));
+R2.push(mM("🧁","Caixas de bolinhas",function(){var a=rnd(3,9),b=rnd(2,9);return nm("Tenho "+a+" caixas com "+b+" bolinhas cada. Quantas bolinhas ao todo?",a*b)}));
+R2.push(F("📝","Sinônimos","Português","Um sinônimo de “{}”?","grande=enorme;feliz=contente;rápido=veloz;triste=melancólico;bonito=lindo;frio=gelado"));
+R2.push(F("🔁","Antônimos","Português","O contrário de “{}”?","alto=baixo;dia=noite;frio=quente;entrar=sair;cheio=vazio;claro=escuro"));
+R2.push(F("🧩","Plural","Português","Plural de “{}”?","pão=pães;animal=animais;flor=flores;mão=mãos;papel=papéis;capitão=capitães"));
+R2.push(F("🎭","Gêneros textuais","Português","Qual gênero? {}","Tem personagens e enredo=Conto;Traz notícias do dia=Reportagem;Tem versos rimados=Poema;Dá passos para fazer algo=Receita"));
+R2.push(F("🦋","Metamorfose","Ciências","Qual é a fase? {}","Lagarta=Larva;Casulo=Pupa;Borboleta=Adulta;Ovo=Ovo"));
+R2.push(F("🌱","Partes da planta","Ciências","Qual parte da planta? {}","Absorve água do solo=Raiz;Faz fotossíntese=Folha;Protege a semente=Fruto;Sustenta a planta=Caule"));
+R2.push(F("🌙","Fases da Lua","Ciências","Qual fase? {}","Círculo completo no céu=Lua cheia;Invisível no céu=Lua nova;Metade iluminada=Quarto crescente;Metade iluminada do outro lado=Quarto minguante"));
+R2.push(F("🧲","Atração magnética","Ciências","O ímã atrai: {}","Ferro=Sim;Prego de metal=Sim;Madeira=Não;Borracha=Não;Plástico=Não;Níquel=Sim"));
+R2.push(F("🏔️","Montanhas","Geografia e História","Qual é? {}","Maior montanha do Brasil=Pico da Neblina;Montanha mais alta do mundo=Everest;Maior cordilheira do mundo=Andes"));
+R2.push(F("🗺️","Regiões do Brasil","Geografia e História","Em qual região fica: {}?","Amazônia=Norte;Sertão=Nordeste;São Paulo=Sudeste;Pampas=Sul;Cerrado=Centro-Oeste"));
+R2.push(F("🏛️","Povos antigos","Geografia e História","Qual povo? {}","Construiu as pirâmides=Egípcios;Criou a democracia=Gregos;Construiu o Coliseu=Romanos;Escreveu em cuneiforme=Sumérios"));
+R2.push(F("🐶","Animais em inglês","Inglês","Como se diz “{}” em português?","dog=cachorro;cat=gato;horse=cavalo;cow=vaca;bird=pássaro;fish=peixe"));
+R2.push(F("🔢","Números em inglês","Inglês","Como se diz “{}” em português?","one=um;two=dois;three=três;four=quatro;five=cinco;ten=dez"));
+R2.push(F("🌈","Cores em inglês","Inglês","Como se diz “{}” em português?","red=vermelho;blue=azul;green=verde;yellow=amarelo;black=preto;white=branco"));
+R2.push(F("🎨","Cores primárias","Artes","Que cor surge ao misturar? {}","Azul e amarelo=Verde;Vermelho e amarelo=Laranja;Azul e vermelho=Roxo;Branco e preto=Cinza"));
+R2.push(F("🖼️","Artistas famosos","Artes","Quem pintou? {}","Mona Lisa=Leonardo da Vinci;A Noite Estrelada=Van Gogh;Abaporu=Tarsila do Amaral;Guernica=Picasso"));
+/* ===== +150 jogos ===== */
+var G=function(e,n,c,t,d){R2.push(F(e,n,c,t,d))},rr=function(x){return fmt(x*100)},M=function(e,n,a){R2.push([e,n,'Lógica',mem(a)])};
+/* Matemática */
+[6,7,8,9].forEach(function(n){R2.push(mM('✖️','Tabuada do '+n,T(n)))});
+[3,4,6,7,8,9].forEach(function(n){R2.push(mM('🔗','Sequência de '+n+' em '+n,function(){var s=rnd(1,20);return nm('Complete: '+[0,1,2,3].map(function(i){return s+i*n}).join(', ')+', __',s+4*n,0,n)}))});
+[2,6,8,10].forEach(function(d){R2.push(mM('🍰','Fração 1/'+d,function(){var n=d*rnd(2,12);return nm('1/'+d+' de '+n+' = ?',n/d)}))});
+[5,20,75].forEach(function(p){R2.push(mM('💯',p+'% de um número',function(){var n=pick([20,40,60,80,100,200]);return nm(p+'% de '+n+' = ?',n*p/100)}))});
+R2.push(mM('🎯','Quanto falta para 100',function(){var a=rnd(11,95);return nm('Quanto falta para '+a+' chegar a 100?',100-a)}));
+R2.push(mM('🎯','Quanto falta para 1000',function(){var a=rnd(1,19)*50;return nm('Quanto falta para '+a+' chegar a 1000?',1000-a,0,10)}));
+/* Dinheiro */
+[2,4,6,7,8,9].forEach(function(n){R2.push(mD('✏️','Preço de '+n+' lápis',function(){var p=rnd(2,15)*50;return nm('Cada lápis custa '+fmt(p)+'. Quanto custam '+n+'?',p*n,fmt,10)}))});
+[20,50,100].forEach(function(N){R2.push(mD('💵','Troco de R$ '+N,function(){var p=rnd(3,N-3);return nm('Você pagou com R$ '+N+',00 uma compra de R$ '+p+',00. Qual é o troco?',(N-p)*100,fmt,100)}))});
+[10,20,50].forEach(function(d){R2.push(mD('🏷️','Desconto de '+d+'%',function(){var p=pick([20,40,60,80,100,200]);return nm('Uma camiseta de R$ '+p+',00 tem '+d+'% de desconto. Quanto vai custar?',p*(100-d)/100,rr,5)}))});
+[2,3,4,5].forEach(function(n){R2.push(mD('🍕','Dividir a conta por '+n,function(){var t=n*rnd(5,30);return nm('A conta deu R$ '+t+',00 e será dividida entre '+n+' amigos. Quanto cada um paga?',t/n,rr,2)}))});
+[4,8].forEach(function(w){R2.push(mD('🐖','Mesada em '+w+' semanas',function(){var s=rnd(2,10)*5;return nm('Sua mesada é R$ '+s+',00 por semana. Quanto você junta em '+w+' semanas?',s*w,rr,5)}))});
+R2.push(mD('🧮','Soma de compras',function(){var a=rnd(5,50),b=rnd(5,50);return nm('Você comprou um item de R$ '+a+',00 e outro de R$ '+b+',00. Quanto gastou ao todo?',a+b,rr,2)}));
+R2.push(mD('👛','Quanto sobra',function(){var w=rnd(5,20)*10,x=rnd(1,w/10-1)*10;return nm('Você tinha R$ '+w+',00 e gastou R$ '+x+',00. Quanto sobrou?',w-x,rr,5)}));
+G('💱','Moedas do mundo','Dinheiro','Qual é a moeda do(a) {}?','Estados Unidos=Dólar;Japão=Iene;Reino Unido=Libra;Argentina=Peso;China=Yuan;Brasil=Real');
+/* Português */
+G('🎵','Rimas','Português','Qual palavra rima com “{}”?','pão=mão;gato=prato;bola=cola;casa=brasa;luz=cruz;rato=sapato');
+G('👩','Feminino','Português','Qual é o feminino de “{}”?','menino=menina;gato=gata;professor=professora;rei=rainha;galo=galinha;ator=atriz');
+G('🐣','Diminutivo','Português','Qual é o diminutivo de “{}”?','casa=casinha;livro=livrinho;gato=gatinho;pé=pezinho;flor=florzinha;pão=pãozinho');
+G('👥','Coletivos','Português','Qual é o coletivo de {}?','peixes=cardume;lobos=alcateia;estrelas=constelação;abelhas=enxame;ovelhas=rebanho;cantores=coral');
+G('🌎','Gentílicos','Português','Quem nasce no(a) {} é:','Brasil=brasileiro;Portugal=português;Argentina=argentino;Japão=japonês;França=francês;México=mexicano');
+G('🔄','Infinitivo','Português','Qual é o infinitivo de “{}”?','comi=comer;canto=cantar;partiu=partir;pulei=pular;bebo=beber;durmo=dormir');
+G('🔔','Sons das coisas','Português','Qual é o som de: {}?','Relógio=tique-taque;Trovão=bum;Telefone=trim;Gota de água=ploc;Porta batendo=pá;Sino=blém');
+G('💬','Tipos de frase','Português','Que tipo de frase é: {}','Que dia lindo!=Exclamativa;Você vem hoje?=Interrogativa;Feche a porta.=Imperativa;Eu gosto de bolo.=Afirmativa');
+G('🔢','Singular e plural','Português','“{}” está no:','Os gatos=Plural;A mesa=Singular;As flores=Plural;O livro=Singular;Duas bolas=Plural;Um lápis=Singular');
+G('🅿️','Próprio ou comum','Português','O substantivo “{}” é:','Brasil=Próprio;cadeira=Comum;Maria=Próprio;cachorro=Comum;Amazonas=Próprio;janela=Comum');
+G('🎨','Ache o adjetivo','Português','Qual é o adjetivo? {}','A casa grande=grande;O gato preto=preto;A flor bonita=bonita;O dia frio=frio;A menina alegre=alegre');
+G('🏃','Ache o verbo','Português','Qual é o verbo? {}','Maria pulou a corda=pulou;O gato bebe leite=bebe;Nós cantamos=cantamos;Eles correm=correm;Ela escreveu=escreveu');
+G('🐱','Ache o substantivo','Português','Qual é o substantivo? {}','O cachorro latiu=cachorro;A menina leu=menina;O sol brilha=sol;A chuva caiu=chuva;O pássaro voou=pássaro');
+G('❌','X ou CH','Português','Complete com X ou CH: {}','___ave=CH;___uva=CH;pei___e=X;cai___a=X;___ícara=X;ca___orro=CH');
+G('🔤','G ou J','Português','Complete com G ou J: {}','___ente=G;___anela=J;___irafa=G;___abuti=J;vi___em=G;___ogo=J');
+G('🔡','S ou Z','Português','Complete com S ou Z: {}','ca___a=S;___ebra=Z;rique___a=Z;ro___a=S;___oológico=Z;mesa=S');
+G('📜','Ditados populares','Português','Complete o ditado: {}','Quem espera=sempre alcança;De grão em grão=a galinha enche o papo;Água mole em pedra dura=tanto bate até que fura;Cada macaco=no seu galho');
+G('📚','Personagens de histórias','Português','Quem é? {}','Boneca de pano falante=Emília;Menino de madeira que mentia=Pinóquio;Menina de capuz vermelho=Chapeuzinho Vermelho;Garoto que não cresce=Peter Pan;Menina da toca do coelho=Alice');
+G('🌳','Folclore brasileiro','Português','Quem é? {}','Menino de uma perna só=Saci;Protetor da floresta com pés para trás=Curupira;Mulher metade peixe=Iara;Lobisomem=Lobisomem');
+G('🔠','Alfabeto','Português','Qual letra vem depois de {}?','A=B;C=D;M=N;P=Q;T=U;Y=Z');
+G('🅰️','Vogal ou consoante','Português','A letra {} é:','A=Vogal;B=Consoante;E=Vogal;M=Consoante;O=Vogal;T=Consoante');
+/* Ciências */
+G('❤️','Órgãos do corpo','Ciências','Qual órgão? {}','Bombeia o sangue=Coração;Faz a respiração=Pulmão;Digere os alimentos=Estômago;Controla o corpo=Cérebro;Filtra o sangue=Rim');
+G('🪐','Planetas','Ciências','Qual planeta? {}','Planeta vermelho=Marte;Maior planeta=Júpiter;Planeta dos anéis=Saturno;Nosso planeta=Terra;Mais perto do Sol=Mercúrio;Planeta azul distante=Netuno');
+G('🍂','Estações do ano','Ciências','Qual estação? {}','Mais quente do ano=Verão;As folhas caem=Outono;Mais fria do ano=Inverno;As flores nascem=Primavera');
+G('🐸','Vertebrados','Ciências','Que grupo é: {}?','Cachorro=Mamífero;Sapo=Anfíbio;Cobra=Réptil;Águia=Ave;Tubarão=Peixe;Baleia=Mamífero');
+G('🥚','Ovíparo ou vivíparo','Ciências','O(a) {} é:','galinha=Ovíparo;cachorro=Vivíparo;tartaruga=Ovíparo;vaca=Vivíparo;pato=Ovíparo;gato=Vivíparo');
+G('🔗','Cadeia alimentar','Ciências','Na cadeia alimentar, {} é:','Capim=Produtor;Coelho=Consumidor;Fungo=Decompositor;Onça=Consumidor;Planta=Produtor;Bactéria=Decompositor');
+G('🫀','Sistemas do corpo','Ciências','Qual sistema? {}','Coração e vasos=Circulatório;Pulmões=Respiratório;Estômago e intestino=Digestório;Cérebro e nervos=Nervoso;Ossos=Esquelético');
+G('🌍','Rotação e translação','Ciências','Qual movimento? {}','Dá o dia e a noite=Rotação;Volta em torno do Sol=Translação;Dura 24 horas=Rotação;Dura 365 dias=Translação');
+G('💡','Fontes de luz','Ciências','A luz do(a) {} é:','Sol=Natural;Lâmpada=Artificial;Vela=Artificial;Estrelas=Natural;Relâmpago=Natural;Lanterna=Artificial');
+G('♻️','Coleta seletiva','Ciências','Qual a cor da lixeira de {}?','Papel=Azul;Plástico=Vermelha;Vidro=Verde;Metal=Amarela;Orgânico=Marrom');
+G('🧼','Prevenção','Ciências','Como prevenir: {}?','Dengue=Evitar água parada;Cárie=Escovar os dentes;Resfriado=Lavar as mãos;Gripe=Vacina e higiene');
+G('🦁','Quem come o quê 2','Ciências','O(a) {} é:','Leão=Carnívoro;Vaca=Herbívoro;Urso=Onívoro;Coelho=Herbívoro;Tubarão=Carnívoro;Porco=Onívoro');
+G('🌬️','Gases','Ciências','Qual gás? {}','Gás que respiramos=Oxigênio;Gás que as plantas absorvem=Gás carbônico;Gás mais abundante no ar=Nitrogênio;Forma a água com o oxigênio=Hidrogênio');
+G('📏','Instrumentos de medida','Ciências','Qual instrumento? {}','Mede temperatura=Termômetro;Mede o tempo=Relógio;Mede massa=Balança;Mede comprimento=Régua;Mede chuva=Pluviômetro');
+G('🐘','Recordes dos animais','Ciências','Qual animal? {}','Maior animal do mundo=Baleia-azul;Mais rápido em terra=Guepardo;Mais alto do mundo=Girafa;Maior ave do mundo=Avestruz');
+G('⛈️','Fenômenos do tempo','Ciências','O que é? {}','Barulho do raio=Trovão;Luz do raio=Relâmpago;Vento em espiral=Tornado;Chuva de gelo=Granizo');
+G('♨️','Energia renovável','Ciências','A fonte {} é:','Sol=Renovável;Petróleo=Não renovável;Vento=Renovável;Carvão=Não renovável;Água dos rios=Renovável;Gás natural=Não renovável');
+G('🦷','Tipos de dentes','Ciências','Qual dente? {}','Corta os alimentos=Incisivos;Rasga os alimentos=Caninos;Tritura os alimentos=Molares');
+G('🔌','Condutores','Ciências','O material {} é:','Cobre=Condutor;Borracha=Isolante;Alumínio=Condutor;Plástico=Isolante;Ferro=Condutor;Madeira=Isolante');
+G('🧪','Misturas','Ciências','A mistura de {} é:','Água e sal=Homogênea;Água e óleo=Heterogênea;Salada=Heterogênea;Café com leite=Homogênea');
+/* Geografia e História */
+G('🌏','Continentes','Geografia e História','Em qual continente fica: {}?','Brasil=América do Sul;Egito=África;Japão=Ásia;França=Europa;Austrália=Oceania;Canadá=América do Norte');
+G('🗽','Capitais da América','Geografia e História','Qual é a capital de {}?','Peru=Lima;Colômbia=Bogotá;Uruguai=Montevidéu;Paraguai=Assunção;Venezuela=Caracas;Equador=Quito');
+G('🏰','Capitais da Europa','Geografia e História','Qual é a capital de {}?','Reino Unido=Londres;Grécia=Atenas;Holanda=Amsterdã;Suíça=Berna;Áustria=Viena;Polônia=Varsóvia');
+G('🏯','Capitais da Ásia e África','Geografia e História','Qual é a capital de {}?','China=Pequim;Índia=Nova Délhi;Rússia=Moscou;Quênia=Nairóbi;Marrocos=Rabat;Coreia do Sul=Seul');
+G('🌴','Capitais do Norte e Sul','Geografia e História','Qual é a capital de {}?','Paraná=Curitiba;Santa Catarina=Florianópolis;Rio Grande do Sul=Porto Alegre;Amazonas=Manaus;Pará=Belém;Acre=Rio Branco');
+G('🏖️','Capitais do Brasil 3','Geografia e História','Qual é a capital de {}?','Minas Gerais=Belo Horizonte;Goiás=Goiânia;Bahia=Salvador;Ceará=Fortaleza;Pernambuco=Recife;Amapá=Macapá');
+G('🌊','Rios do Brasil','Geografia e História','Qual rio? {}','Maior rio do Brasil=Amazonas;Passa por São Paulo capital=Tietê;Rio do Nordeste=São Francisco;Rio da usina de Itaipu=Paraná');
+G('🇧🇷','Bandeira do Brasil','Geografia e História','O que representa na bandeira? {}','Verde=Matas;Amarelo=Riquezas minerais;Azul=O céu;Estrelas=Os estados');
+G('📆','Datas do Brasil','Geografia e História','O que aconteceu em {}?','1500=Chegada dos portugueses;1822=Independência;1888=Abolição da escravidão;1889=República;1960=Inauguração de Brasília');
+G('🧑‍🎓','Quem foi?','Geografia e História','Quem foi? {}','Pai da aviação brasileira=Santos Dumont;Primeiro presidente do Brasil=Deodoro da Fonseca;Imperador do Brasil=Dom Pedro II;Herói de 21 de abril=Tiradentes;Chegou à América em 1492=Cristóvão Colombo');
+G('💡','Invenções','Geografia e História','Quem criou: {}?','Lâmpada elétrica=Thomas Edison;Telefone=Graham Bell;Avião 14-Bis=Santos Dumont;Imprensa=Gutenberg');
+G('🗺️','Elementos do mapa','Geografia e História','O que é? {}','Explica os símbolos=Legenda;Mostra a proporção=Escala;Aponta o Norte=Rosa dos ventos;Dá o nome do mapa=Título');
+G('⛰️','Formas de relevo','Geografia e História','Qual relevo? {}','Parte alta e plana=Planalto;Terra baixa e plana=Planície;Grande elevação=Montanha;Terreno baixo entre montanhas=Vale;Terra cercada de água=Ilha');
+G('☀️','Climas','Geografia e História','Qual clima? {}','Quente e úmido=Equatorial;Chuva no verão e seco no inverno=Tropical;Pouca chuva=Semiárido;Frio com neve=Polar');
+G('🗣️','Línguas do mundo','Geografia e História','Qual língua se fala no(a) {}?','Argentina=Espanhol;Portugal=Português;Estados Unidos=Inglês;França=Francês;Japão=Japonês;Alemanha=Alemão');
+G('🗿','Lugares famosos','Geografia e História','Onde fica? {}','Cristo Redentor=Rio de Janeiro;Torre Eiffel=Paris;Pirâmides de Gizé=Egito;Muralha da China=China;Estátua da Liberdade=Nova York;Coliseu=Roma');
+G('📅','Datas comemorativas','Geografia e História','O que se lembra em {}?','20 de novembro=Consciência Negra;19 de abril=Dia dos Povos Indígenas;5 de junho=Dia do Meio Ambiente;8 de março=Dia da Mulher');
+G('🔖','Siglas dos estados','Geografia e História','Qual estado tem a sigla {}?','SP=São Paulo;RJ=Rio de Janeiro;MG=Minas Gerais;BA=Bahia;RS=Rio Grande do Sul;PR=Paraná');
+G('🏝️','Água e terra','Geografia e História','O que é? {}','Onde o rio nasce=Nascente;Onde o rio termina=Foz;Água doce parada=Lago;Terra cercada de água por três lados=Península');
+/* Inglês */
+var EN='Como se diz “{}” em português?';
+G('🥖','Comidas em inglês','Inglês',EN,'bread=pão;milk=leite;cheese=queijo;rice=arroz;egg=ovo;water=água');
+G('👕','Roupas em inglês','Inglês',EN,'shirt=camisa;shoes=sapatos;hat=chapéu;pants=calça;socks=meias;dress=vestido');
+G('🌳','Natureza em inglês','Inglês',EN,'tree=árvore;flower=flor;river=rio;sun=sol;moon=lua;sky=céu');
+G('🗓️','Meses em inglês (1)','Inglês',EN,'January=janeiro;February=fevereiro;March=março;April=abril;May=maio;June=junho');
+G('🗓️','Meses em inglês (2)','Inglês',EN,'July=julho;August=agosto;September=setembro;October=outubro;November=novembro;December=dezembro');
+G('1️⃣','Números 11 a 20','Inglês',EN,'eleven=onze;twelve=doze;thirteen=treze;fifteen=quinze;eighteen=dezoito;twenty=vinte');
+G('🔟','Dezenas em inglês','Inglês',EN,'thirty=trinta;forty=quarenta;fifty=cinquenta;sixty=sessenta;ninety=noventa;one hundred=cem');
+G('😀','Adjetivos em inglês','Inglês',EN,'big=grande;small=pequeno;happy=feliz;sad=triste;hot=quente;cold=frio');
+G('🏃','Verbos em inglês','Inglês',EN,'run=correr;eat=comer;sleep=dormir;read=ler;write=escrever;play=brincar');
+G('👩‍⚕️','Profissões em inglês','Inglês',EN,'doctor=médico;teacher=professor;firefighter=bombeiro;baker=padeiro;pilot=piloto;farmer=fazendeiro');
+G('🏙️','Lugares em inglês','Inglês',EN,'library=biblioteca;market=mercado;beach=praia;street=rua;city=cidade;store=loja');
+G('🚌','Transportes em inglês','Inglês',EN,'car=carro;bus=ônibus;train=trem;plane=avião;ship=navio;bicycle=bicicleta');
+G('❓','Perguntas em inglês','Inglês','O que significa: {}','What is your name?=Qual é o seu nome?;How are you?=Como vai você?;How old are you?=Quantos anos você tem?;Where are you from?=De onde você é?');
+G('🍁','Estações em inglês','Inglês',EN,'summer=verão;winter=inverno;spring=primavera;autumn=outono');
+G('🌦️','Clima em inglês','Inglês',EN,'sunny=ensolarado;rainy=chuvoso;cloudy=nublado;windy=ventoso;snowy=com neve');
+G('🎨','Mais cores em inglês','Inglês',EN,'pink=rosa;purple=roxo;brown=marrom;gray=cinza;orange=laranja;gold=dourado');
+G('🔷','Formas em inglês','Inglês',EN,'circle=círculo;square=quadrado;triangle=triângulo;star=estrela;heart=coração;rectangle=retângulo');
+G('🏐','Esportes em inglês','Inglês',EN,'soccer=futebol;swimming=natação;volleyball=vôlei;basketball=basquete;dance=dança;tennis=tênis');
+G('🌅','Partes do dia em inglês','Inglês',EN,'morning=manhã;afternoon=tarde;night=noite;noon=meio-dia;midnight=meia-noite');
+G('🧑','Verbo to be','Inglês','Complete: {}','I ___ a student=am;She ___ happy=is;They ___ friends=are;He ___ tall=is;We ___ ready=are;You ___ kind=are');
+G('📦','Plurais em inglês','Inglês','Complete: {}','one cat, two ___=cats;one box, two ___=boxes;one child, two ___=children;one foot, two ___=feet;one man, two ___=men;one mouse, two ___=mice');
+G('↕️','Opostos em inglês','Inglês','O contrário de “{}” em inglês?','big=small;fast=slow;up=down;open=close;old=new;happy=sad');
+/* Artes */
+G('🎹','Instrumentos musicais','Artes','Qual instrumento? {}','Tem teclas brancas e pretas=Piano;Tem seis cordas=Violão;Toca com baquetas=Bateria;Sopra-se nele=Flauta;Tem arco=Violino');
+G('🥁','Famílias dos instrumentos','Artes','Qual família? {}','Violão=Cordas;Flauta=Sopro;Tambor=Percussão;Trompete=Sopro;Violino=Cordas;Pandeiro=Percussão');
+G('💃','Danças do Brasil','Artes','Qual estado é conhecido pela dança {}?','Frevo=Pernambuco;Carimbó=Pará;Bumba meu boi=Maranhão;Samba de roda=Bahia');
+G('🖌️','Tipos de arte','Artes','Qual arte? {}','Usa tinta e pincel=Pintura;Usa argila=Escultura;Usa câmera=Fotografia;Usa corpo e música=Dança;Usa palco e personagens=Teatro');
+G('🎼','Notas musicais','Artes','Qual nota vem {}?','depois de dó=ré;depois de ré=mi;depois de mi=fá;depois de fá=sol;depois de sol=lá;depois de lá=si');
+G('🔥','Cores quentes e frias','Artes','A cor {} é:','Vermelho=Quente;Azul=Fria;Amarelo=Quente;Verde=Fria;Laranja=Quente;Roxo=Fria');
+G('👨‍🎨','Artistas brasileiros e do mundo','Artes','Quem foi? {}','Pintor de girassóis=Van Gogh;Pintora do Abaporu=Tarsila do Amaral;Arquiteto de Brasília=Oscar Niemeyer;Escultor de Congonhas=Aleijadinho;Pintor de Guernica=Picasso');
+G('🎭','Teatro','Artes','Quem ou o quê? {}','Escreve a peça=Dramaturgo;Interpreta o personagem=Ator;Comanda os ensaios=Diretor;Onde acontece a peça=Palco');
+G('✂️','Materiais da arte','Artes','Qual material? {}','Dobradura=Papel;Cerâmica=Argila;Colagem=Recortes;Aquarela=Tinta e água');
+G('🪘','Ritmos brasileiros','Artes','Qual ritmo? {}','Nordeste com sanfona=Forró;Carnaval da Bahia=Axé;Suave de João Gilberto=Bossa nova;Carnaval carioca=Samba');
+/* Criatividade */
+R2.push(W('🦸','Super-herói novo','Invente um herói, o poder dele e o vilão.',[['Poder: voar de skate','Poder: falar com animais','Poder: ficar invisível']]),W('🏚️','Casa mal-assombrada','Conte uma história com um fantasma bem diferente.',[['Fantasma: engraçado','Fantasma: com medo de gente','Fantasma: cozinheiro']]),W('🎤','Entrevista impossível','Escreva perguntas e respostas de uma entrevista.',[['Entrevistado: um dinossauro','Entrevistado: um astronauta','Entrevistado: o Sol']]),W('🧪','Experiência maluca','Descreva uma experiência e o que acontece.',[['Material: gelatina','Material: balões','Material: areia mágica']]),W('🏝️','Ilha deserta','Conte como você sobrevive numa ilha.',[['Objeto: um guarda-chuva','Objeto: uma bola','Objeto: um violão']]),W('🎁','Presente perfeito','Escreva sobre o presente que você daria e por quê.',[['Para: minha mãe','Para: meu melhor amigo','Para: um robô']]),W('🌦️','Previsão do tempo','Faça uma previsão do tempo bem criativa.',[['Cidade: Doce Vale','Cidade: Nuvem Azul','Cidade: Pé de Feijão']]));
+/* Lógica */
+M('🐶','Memória dos bichos',['🐶','🐱','🐭','🐹','🐰','🦊','🐻','🐼']);
+M('🍎','Memória das frutas',['🍎','🍌','🍇','🍓','🍉','🍍','🍒','🥝']);
+M('😀','Memória dos rostos',['😀','😎','😍','😴','🤔','😡','😢','😱']);
+M('🎸','Memória dos instrumentos',['🎸','🎹','🥁','🎺','🎻','🎷','🪕','🎤']);
+M('🌓','Memória das luas',['🌑','🌒','🌓','🌔','🌕','🌖','🌗','🌘']);
+M('🎒','Memória da escola',['✏️','📏','📚','🎒','📐','🖍️','📓','✂️']);
+M('🐬','Memória do mar',['🐟','🐬','🐳','🦈','🐙','🦀','🐢','🦑']);
+M('🐝','Memória dos insetos',['🐝','🦋','🐞','🐜','🦗','🕷️','🐛','🦟']);
+M('🌻','Memória da natureza',['🌳','🌵','🌴','🌻','🌹','🍄','🌾','🍀']);
+M('🎂','Memória da festa',['🎂','🎈','🎁','🎉','🎊','🍰','🥳','🍭']);
+M('🍫','Memória dos doces',['🍫','🍬','🍭','🍩','🍪','🧁','🍰','🍮']);
+M('🚒','Memória das profissões',['👮','👷','🧑‍🍳','🧑‍🚀','🧑‍🏫','🧑‍🌾','🧑‍⚕️','🧑‍🚒']);
+/* ===== +180 jogos (de 322 para 500) ===== */
+(function(){
+var Q=function(e,n,c,g){var r=[e,n,c,qz(n,g)];r[4]=g;R2.push(r)};
+var WW=function(){R2.push(W.apply(null,arguments))};
+var FF=function(e,n,c,t,d){R2.push(F(e,n,c,t,d))};
+var dc=function(x,k){return x.toFixed(k==null?1:k).replace(".",",")};
+var nd=function(q,c,k,st){var a=dc(c,k);return{q:q,a:a,o:opts(a,function(){return dc(Math.max(0,c+pick([-1,1,-2,2,-.5,.5,10,-10,.1,-.1])*(st||1)),k)})}};
+var un=function(u){return function(x){return x+" "+u}};
+var MM=function(e,n,g){Q(e,n,"Matemática",g)};
+var DD=function(e,n,g){Q(e,n,"Dinheiro",g)};
+
+/* ---------- Matemática ---------- */
+[10,100].forEach(function(k){MM("🔟","Multiplicar por "+k,function(){var n=rnd(2,99);return nm(n+" × "+k+" = ?",n*k,0,k/10)})});
+[10].forEach(function(k){MM("✂️","Dividir por "+k,function(){var c=rnd(2,99);return nm(c*k+" ÷ "+k+" = ?",c)})});
+MM("✖️","Multiplicação 2 × 1 dígito",function(){var a=rnd(11,99),b=rnd(2,9);return nm(a+" × "+b+" = ?",a*b,0,10)});
+MM("✖️","Multiplicação 2 × 2 dígitos",function(){var a=rnd(11,30),b=rnd(11,25);return nm(a+" × "+b+" = ?",a*b,0,10)});
+MM("🔲","Quadrado de um número",function(){var n=rnd(2,15);return nm("Qual é o quadrado de "+n+"?",n*n,0,2)});
+MM("🌱","Raiz quadrada",function(){var n=rnd(2,12);return nm("Qual é a raiz quadrada de "+n*n+"?",n)});
+MM("👯","Dobro de números grandes",function(){var a=rnd(100,900);return nm("Qual é o dobro de "+a+"?",a*2,0,10)});
+MM("🌗","Metade de números grandes",function(){var a=rnd(50,500)*2;return nm("Qual é a metade de "+a+"?",a/2,0,10)});
+MM("⏭️","Sucessor de um número",function(){var a=rnd(100,9999);return nm("Qual é o sucessor de "+a+"?",a+1)});
+MM("🎯","Arredondar para a dezena",function(){var a=rnd(101,999);return nm("Arredonde "+a+" para a dezena mais próxima.",Math.round(a/10)*10,0,10)});
+MM("🏷️","Valor posicional",function(){var d=shuf([1,2,3,4,5,6,7,8,9]).slice(0,4),p=rnd(0,3),n=+d.join(""),i=3-p;return nm("No número "+n+", qual é o valor do algarismo "+d[i]+"?",d[i]*Math.pow(10,p),0,Math.pow(10,p))});
+[3,4,5,9].forEach(function(d){MM("🍕","Fração 1/"+d+" de um grupo",function(){var n=d*rnd(2,10);return nm("Quanto é 1/"+d+" de "+n+"?",n/d)})});
+[[2,3],[3,4],[2,5]].forEach(function(f){MM("🍰","Fração "+f[0]+"/"+f[1]+" de um grupo",function(){var n=f[1]*rnd(2,9);return nm("Quanto é "+f[0]+"/"+f[1]+" de "+n+"?",n/f[1]*f[0])})});
+[10,30,60].forEach(function(p){MM("💯",p+"% de uma quantia",function(){var n=pick([20,30,50,80,100,150,200,300,500]);return nm(p+"% de "+n+" = ?",n*p/100,0,5)})});
+MM("📊","Média de 3 números",function(){var m=rnd(5,20),d=rnd(1,4),x=shuf([m-d,m,m+d]);return nm("Qual é a média de "+x[0]+", "+x[1]+" e "+x[2]+"?",m)});
+MM("🧮","Expressões com parênteses",function(){var a=rnd(2,9),b=rnd(2,9),c=rnd(2,9);return nm("("+a+" + "+b+") × "+c+" = ?",(a+b)*c)});
+MM("🧮","Expressões com subtração",function(){var a=rnd(3,9),b=rnd(3,9),c=rnd(1,a*b-1);return nm(a+" × "+b+" − "+c+" = ?",a*b-c)});
+MM("➗","Divisores de um número",function(){var N=pick([12,18,20,24,30,36,48,60]),ds=[];for(var i=2;i<N;i++)if(N%i==0)ds.push(i);var a=pick(ds);return{q:"Qual destes números divide "+N+" sem deixar resto?",a:""+a,o:opts(""+a,function(){var x;do{x=rnd(2,N-1)}while(N%x==0);return ""+x})}});
+MM("🔬","Primo ou composto?",function(){var n=rnd(2,50),p=n>1;for(var i=2;i<n;i++)if(n%i==0)p=false;return{q:n+" é primo ou composto?",a:p?"Primo":"Composto",o:["Primo","Composto"]}});
+MM("🎲","Números decimais: somas",function(){var A=rnd(11,99),B=rnd(11,99);return nd(dc(A/10)+" + "+dc(B/10)+" = ?",(A+B)/10,1)});
+MM("🎲","Números decimais: subtrações",function(){var A=rnd(51,99),B=rnd(11,50);return nd(dc(A/10)+" − "+dc(B/10)+" = ?",(A-B)/10,1)});
+MM("🎲","Somas com centésimos",function(){var A=rnd(110,990),B=rnd(110,990);return nd(dc(A/100,2)+" + "+dc(B/100,2)+" = ?",(A+B)/100,2,.1)});
+MM("🎲","Decimais × 10",function(){var A=rnd(11,99);return nd(dc(A/10)+" × 10 = ?",A,0,5)});
+MM("🎲","Dividir por 10 com vírgula",function(){var A=rnd(11,99);return nd(A+" ÷ 10 = ?",A/10,1)});
+MM("⚖️","Comparar decimais",function(){var a,b;do{a=rnd(10,99)/10;b=rnd(100,999)/100}while(a==b);var m=a>b?dc(a,1):dc(b,2);return{q:"Qual é o maior: "+dc(a,1)+" ou "+dc(b,2)+"?",a:m,o:[dc(a,1),dc(b,2)]}});
+FF("🔄","Decimal e fração","Matemática","Qual fração equivale a {}?","0,5=1/2;0,25=1/4;0,75=3/4;0,1=1/10;0,2=1/5;0,01=1/100;0,4=2/5");
+FF("🔄","Fração e decimal","Matemática","Em decimal, quanto vale {}?","1/2=0,5;1/4=0,25;3/4=0,75;1/10=0,1;1/5=0,2;1/100=0,01;2/5=0,4");
+FF("％","Porcentagem e fração","Matemática","Qual fração é {}?","50%=1/2;25%=1/4;10%=1/10;75%=3/4;20%=1/5;100%=1 inteiro;1%=1/100");
+MM("📏","Metros em centímetros",function(){var n=rnd(2,9);return nm(n+" m são quantos cm?",n*100,un("cm"),100)});
+MM("📏","Centímetros em metros",function(){var n=rnd(2,9);return nm(n*100+" cm são quantos metros?",n,un("m"))});
+MM("⚖️","Gramas em quilos",function(){var n=rnd(2,9);return nm(n*1000+" g são quantos kg?",n,un("kg"))});
+MM("🥤","Mililitros em litros",function(){var n=rnd(2,9);return nm(n*1000+" mL são quantos litros?",n,un("L"))});
+MM("🛣️","Metros em quilômetros",function(){var n=rnd(2,9);return nm(n*1000+" m são quantos km?",n,un("km"))});
+MM("⏳","Minutos em horas",function(){var n=rnd(2,9);return nm(n*60+" minutos são quantas horas?",n,un("h"))});
+MM("⏱️","Segundos e minutos",function(){var n=rnd(2,9);return nm(n+" minutos são quantos segundos?",n*60,un("s"),10)});
+MM("🗓️","Semanas em dias",function(){var n=rnd(2,9);return nm(n+" semanas têm quantos dias?",n*7,un("dias"),7)});
+MM("📆","Anos em meses",function(){var n=rnd(2,9);return nm(n+" anos têm quantos meses?",n*12,un("meses"),12)});
+MM("🎬","Duração do filme",function(){var h=rnd(13,19),m=pick([0,30]),d=pick([90,105,120,135,150]),t=h*60+m+d;return nm("Um filme começa às "+h+"h"+("0"+m).slice(-2)+" e termina às "+Math.floor(t/60)+"h"+("0"+t%60).slice(-2)+". Quantos minutos dura?",d,un("min"),15)});
+FF("📅","Dias dos meses","Matemática","Quantos dias tem {}?","janeiro=31;abril=30;junho=30;julho=31;setembro=30;novembro=30;dezembro=31;agosto=31");
+MM("🟦","Área do quadrado",function(){var l=rnd(2,15);return nm("Um quadrado tem lado "+l+" cm. Qual é a área?",l*l,un("cm²"),2)});
+MM("🔺","Área do triângulo",function(){var b=rnd(2,10)*2,h=rnd(2,10);return nm("Um triângulo tem base "+b+" cm e altura "+h+" cm. Qual é a área?",b*h/2,un("cm²"),2)});
+MM("🔺","Perímetro do triângulo equilátero",function(){var l=rnd(2,15);return nm("Um triângulo equilátero tem lados de "+l+" cm. Qual é o perímetro?",3*l,un("cm"),3)});
+MM("🏠","Área da sala",function(){var a=rnd(3,12),b=rnd(3,10);return nm("Uma sala mede "+a+" m por "+b+" m. Quantos m² ela tem?",a*b,un("m²"),3)});
+MM("🧊","Volume do cubo",function(){var l=rnd(2,6);return nm("Um cubo tem aresta de "+l+" cm. Qual é o volume?",l*l*l,un("cm³"),4)});
+FF("🔷","Quantos lados tem?","Matemática","Quantos lados tem o {}?","Triângulo=3;Quadrado=4;Pentágono=5;Hexágono=6;Heptágono=7;Octógono=8;Decágono=10");
+FF("📦","Faces dos sólidos","Matemática","Quantas faces tem {}?","um cubo=6;uma pirâmide de base quadrada=5;um prisma triangular=5;um paralelepípedo=6;um tetraedro=4");
+FF("📐","Tipos de ângulo","Matemática","Que ângulo é {}?","90°=Reto;45°=Agudo;120°=Obtuso;180°=Raso;30°=Agudo;100°=Obtuso;60°=Agudo");
+FF("🔺","Tipos de triângulo","Matemática","Qual triângulo? {}","Três lados iguais=Equilátero;Dois lados iguais=Isósceles;Três lados diferentes=Escaleno;Um ângulo de 90°=Retângulo;Lados de 5 cm, 5 cm e 5 cm=Equilátero;Lados de 3 cm, 4 cm e 5 cm=Escaleno;Lados de 6 cm, 6 cm e 3 cm=Isósceles");
+FF("🧱","Sólidos geométricos","Matemática","Qual sólido lembra {}?","uma bola de futebol=Esfera;um dado=Cubo;uma lata de refrigerante=Cilindro;uma casquinha de sorvete=Cone;uma caixa de sapatos=Paralelepípedo;uma pirâmide do Egito=Pirâmide");
+FF("↔️","Retas e posições","Matemática","Como se chamam? {}","Retas que nunca se cruzam=Paralelas;Retas que se cruzam formando 90°=Perpendiculares;Retas que se cruzam=Concorrentes;Parte da reta com começo e fim=Segmento;Trilhos do trem=Paralelas;Cruzamento de ruas=Concorrentes");
+MM("🍬","Problema das figurinhas",function(){var a=rnd(20,90),b=rnd(10,60);return nm("Ana tinha "+a+" figurinhas e ganhou mais "+b+". Com quantas ficou?",a+b,0,5)});
+MM("🍕","Problema das pizzas",function(){var p=rnd(2,9);return nm("Cada pizza tem 8 fatias. Quantas fatias há em "+p+" pizzas?",8*p,0,8)});
+MM("🎂","Problema das idades",function(){var a=rnd(8,12),b=rnd(2,6);return nm("Pedro tem "+a+" anos. A irmã é "+b+" anos mais velha. Qual é a idade dela?",a+b)});
+MM("🍬","Repartindo balas",function(){var k=rnd(3,9),c=rnd(3,9);return nm("Repartindo "+k*c+" balas igualmente entre "+k+" crianças, quantas cada uma recebe?",c)});
+MM("✏️","Problema dos lápis",function(){var n=rnd(2,6),u=rnd(3,15);return nm("Comprei "+n+" caixas com 12 lápis e perdi "+u+". Quantos lápis restaram?",12*n-u,0,5)});
+MM("🧍","Problema da fila",function(){var a=rnd(3,9),b=rnd(3,12);return nm("Léo é o "+a+"º da fila e há "+b+" pessoas atrás dele. Quantas pessoas há na fila?",a+b)});
+MM("🎈","Sequências decrescentes",function(){var s=rnd(2,9),a=rnd(30,80);return nm("Qual é o próximo número? "+[0,1,2,3].map(function(i){return a-i*s}).join(", ")+", ?",a-4*s,0,s)});
+
+/* ---------- Dinheiro ---------- */
+DD("💵","Troco do lanche",function(){var p=pick([1000,2000,5000]),c=rnd(2,p/100-2)*100+pick([0,50]);return nm("Um lanche custa "+fmt(c)+". Você paga com "+fmt(p)+". Qual é o troco?",p-c,fmt,50)});
+DD("🛍️","Três compras",function(){var a=rnd(2,15)*50,b=rnd(2,15)*50,c=rnd(2,15)*50;return nm("Você comprou itens de "+fmt(a)+", "+fmt(b)+" e "+fmt(c)+". Quanto gastou?",a+b+c,fmt,50)});
+DD("🍎","Preço de vários itens",function(){var n=rnd(2,9),p=rnd(2,12)*50;return nm(n+" maçãs a "+fmt(p)+" cada. Quanto custam juntas?",n*p,fmt,50)});
+DD("🏷️","Preço de uma unidade",function(){var n=rnd(2,9),p=rnd(2,12)*50;return nm(n+" cadernos custam "+fmt(n*p)+". Quanto custa cada um?",p,fmt,50)});
+DD("💰","Quanto sobrou?",function(){var s=rnd(5,20)*100,g=rnd(1,s/100-1)*100;return nm("Você tinha "+fmt(s)+" e gastou "+fmt(g)+". Quanto sobrou?",s-g,fmt,100)});
+DD("🐷","Cofrinho do mês",function(){var m=rnd(3,12),v=pick([10,20,30,50]);return nm("Você guarda "+fmt(v*100)+" por mês. Quanto terá em "+m+" meses?",m*v*100,fmt,500)});
+DD("📈","Aumento de preço",function(){var p=pick([20,40,50,80,100,200]),d=pick([10,20,50]);return nm("Um lanche de R$ "+p+",00 aumentou "+d+"%. Qual é o novo preço?",p*(100+d),fmt,500)});
+DD("🎁","Leve 3 e pague 2",function(){var p=rnd(2,10)*100;return nm("Na promoção leve 3 e pague 2, cada item custa "+fmt(p)+". Quanto você paga pelos 3?",2*p,fmt,100)});
+DD("💳","Valor da parcela",function(){var v=rnd(2,20)*50;return nm("Um tênis custa "+fmt(4*v)+" em 4 parcelas iguais. Qual é o valor de cada parcela?",v,fmt,50)});
+[10,20].forEach(function(v){DD("💶","Notas de R$ "+v,function(){var n=rnd(2,9);return nm("Quantas notas de R$ "+v+",00 formam R$ "+n*v+",00?",n,un("notas"))})});
+[10].forEach(function(v){DD("🪙","Moedas de "+v+" centavos",function(){var n=rnd(2,9),t=n*100;return nm("Quantas moedas de "+v+" centavos formam R$ "+n+",00?",t/v,un("moedas"),v==10?5:10)})});
+DD("🍋","Lucro da limonada",function(){var n=rnd(10,40),p=pick([1,2,3]),g=rnd(5,n);return nm("Você vendeu "+n+" copos a R$ "+p+",00 e gastou R$ "+g+",00 com ingredientes. Qual foi o lucro?",(n*p-g)*100,fmt,100)});
+DD("🍽️","Dividindo a conta",function(){var n=rnd(2,6),v=rnd(5,25)*100;return nm("A conta foi "+fmt(n*v)+" e será dividida entre "+n+" amigos. Quanto cada um paga?",v,fmt,100)});
+FF("🐢","Animais nas cédulas","Dinheiro","Que animal aparece na nota de R$ {}?","2=Tartaruga-marinha;5=Garça;10=Arara;20=Mico-leão-dourado;50=Onça-pintada;100=Garoupa;200=Lobo-guará");
+FF("⚖️","Necessidade ou desejo?","Dinheiro","É necessidade ou desejo? {}","Comida=Necessidade;Videogame novo=Desejo;Remédio=Necessidade;Água=Necessidade;Doce extra=Desejo;Roupa de frio=Necessidade;Brinquedo=Desejo;Casa para morar=Necessidade");
+
+/* ---------- Português ---------- */
+FF("🔤","Contando sílabas","Português","Quantas sílabas tem “{}”?","casa=2;escola=3;borboleta=4;pé=1;elefante=4;livro=2;computador=4;sol=1;caderno=3;biblioteca=5");
+FF("🎨","Achando o adjetivo","Português","Qual é o adjetivo em: {}?","A casa grande=grande;O gato preto=preto;A menina alegre=alegre;O dia frio=frio;O livro novo=novo;A rua larga=larga");
+FF("⏳","Tempos do verbo","Português","Em que tempo está: {}?","Eu cantei=Passado;Eu canto=Presente;Eu cantarei=Futuro;Nós brincamos=Passado;Nós brincaremos=Futuro;Eles estudam=Presente");
+FF("🚹","Masculino e feminino","Português","Qual é o feminino de “{}”?","menino=menina;gato=gata;professor=professora;ator=atriz;rei=rainha;cavalo=égua;homem=mulher");
+FF("🧩","Plural das palavras com ÃO","Português","Qual é o plural de “{}”?","pão=pães;mão=mãos;cidadão=cidadãos;limão=limões;coração=corações;alemão=alemães;avião=aviões");
+FF("☕","Acentuação","Português","Qual escrita está correta? {}","cafe / café=café;voce / você=você;sabado / sábado=sábado;pe / pé=pé;maca / maçã=maçã;ate / até=até");
+FF("🏺","Escrita com X ou CH","Português","Qual escrita está correta? {}","caxorro / cachorro=cachorro;xícara / chícara=xícara;enxada / enchada=enxada;abacaxi / abacachi=abacaxi;chuva / xuva=chuva;mochila / moxila=mochila");
+FF("❗","Sinais de pontuação","Português","Qual sinal? {}","Fim de uma pergunta=Ponto de interrogação;Expressa surpresa ou emoção=Ponto de exclamação;Fim de uma frase afirmativa=Ponto final;Separa itens de uma lista=Vírgula;Indica a fala de um personagem=Travessão;Separa a explicação no meio da frase=Dois-pontos");
+FF("💥","Onomatopeias","Português","Qual é o som? {}","Relógio=Tic-tac;Gato=Miau;Cachorro=Au-au;Sino=Blem;Trovão=Bum;Galo=Cocoricó;Pato=Quá-quá");
+FF("🐜","Títulos de fábulas","Português","Complete o título: {}","A cigarra e a ___=formiga;A lebre e a ___=tartaruga;A raposa e as ___=uvas;O patinho ___=feio;O leão e o ___=rato;O lobo e o ___=cordeiro");
+FF("🏰","Contos de fadas","Português","Qual conto? {}","Menina com capuz vermelho=Chapeuzinho Vermelho;Sapatinho de cristal=Cinderela;Maçã envenenada=Branca de Neve;Feijão mágico=João e o Pé de Feijão;Menina de cabelos longos na torre=Rapunzel;Três irmãos e uma casa de palha=Os Três Porquinhos");
+FF("📚","Autores e obras","Português","Quem criou? {}","Sítio do Picapau Amarelo=Monteiro Lobato;O Menino Maluquinho=Ziraldo;Turma da Mônica=Mauricio de Sousa;Marcelo, Marmelo, Martelo=Ruth Rocha;O Pequeno Príncipe=Saint-Exupéry;Chapeuzinho Amarelo=Chico Buarque");
+FF("✉️","Que gênero é? (2)","Português","Qual gênero textual? {}","Tem local, data e despedida=Carta;Mostra ingredientes e modo de preparo=Receita;Serve para chamar alguém para uma festa=Convite;Conta uma história com moral=Fábula;Explica as regras de um jogo=Instruções;Divulga um produto=Propaganda");
+FF("🎯","Achando o sujeito","Português","Qual é o sujeito? {}","Os meninos jogaram bola=Os meninos;A professora leu o livro=A professora;Pedro chegou cedo=Pedro;O cachorro latiu=O cachorro;Ana e Beto estudaram=Ana e Beto;A chuva caiu forte=A chuva");
+FF("👨‍👩‍👧","Família de palavras","Português","Qual palavra é da família de “{}”?","pedra=pedreiro;flor=florista;leite=leiteiro;dente=dentista;sapato=sapateiro;livro=livraria;ferro=ferreiro;jornal=jornalista");
+FF("⛔","Prefixo des-","Português","Com o prefixo des-, “{}” vira:","fazer=desfazer;ligar=desligar;arrumar=desarrumar;confiar=desconfiar;cobrir=descobrir;amarrar=desamarrar");
+Q("🔡","Ordem alfabética","Português",function(){var W=["abelha","bola","casa","dado","escola","faca","gato","hotel","ilha","janela","lápis","mesa","nuvem","ovo","pato","queijo","rato","sapo","tigre","uva","vaca","zebra"],a=pick(W),b=pick(W);while(a==b)b=pick(W);return{q:"Qual palavra vem primeiro no alfabeto: “"+a+"” ou “"+b+"”?",a:a<b?a:b,o:[a,b]}});
+FF("🔗","Palavras compostas","Português","Que palavra composta forma: {}?","guarda + chuva=guarda-chuva;beija + flor=beija-flor;couve + flor=couve-flor;arco + íris=arco-íris;passa + tempo=passatempo;gira + sol=girassol");
+FF("🔄","Sinônimos (nível 2)","Português","Um sinônimo de “{}”?","bravo=zangado;casa=lar;amigo=companheiro;cansado=exausto;pequeno=miúdo;caminhar=andar");
+FF("↕️","Antônimos (nível 2)","Português","O contrário de “{}”?","largo=estreito;doce=salgado;sempre=nunca;rico=pobre;leve=pesado;começo=fim");
+
+/* ---------- Ciências ---------- */
+FF("🧊","Estados da água","Ciências","Qual estado físico? {}","Gelo=Sólido;Vapor d’água=Gasoso;Água da torneira=Líquido;Granizo=Sólido;Orvalho=Líquido;Água do mar=Líquido");
+FF("1️⃣","Ordem dos planetas","Ciências","Qual é o {} a partir do Sol?","1º planeta=Mercúrio;2º planeta=Vênus;3º planeta=Terra;4º planeta=Marte;5º planeta=Júpiter;6º planeta=Saturno");
+FF("☄️","Corpos celestes","Ciências","O que é? {}","Estrela que ilumina a Terra=Sol;Satélite natural da Terra=Lua;Bola de gelo com cauda brilhante=Cometa;Pedra do espaço que cai na Terra=Meteorito;Conjunto de estrelas formando desenhos=Constelação");
+FF("🌍","Movimentos da Terra","Ciências","Qual movimento? {}","Gira em torno de si mesma=Rotação;Gira em torno do Sol=Translação;Dura cerca de 24 horas=Rotação;Dura cerca de 365 dias=Translação;Causa o dia e a noite=Rotação;Causa as estações do ano=Translação");
+FF("🦴","Ossos do corpo","Ciências","Qual osso? {}","Protege o cérebro=Crânio;Protege coração e pulmões=Costelas;Osso da coxa=Fêmur;Sustenta o tronco=Coluna vertebral;Fica no joelho=Patela;Osso do ombro, alongado=Clavícula");
+FF("👀","Os cinco sentidos","Ciências","Qual sentido usamos para {}?","ver=Visão;ouvir=Audição;sentir sabores=Paladar;sentir cheiros=Olfato;sentir texturas=Tato");
+FF("🥗","Grupos de alimentos","Ciências","Que nutriente predomina? {}","Arroz e pão=Carboidratos;Carne e ovo=Proteínas;Frutas e verduras=Vitaminas;Óleo e manteiga=Gorduras;Leite=Cálcio;Pão integral=Fibras");
+FF("🍖","Alimentação dos animais","Ciências","O {} é:","vaca=Herbívoro;leão=Carnívoro;urso=Onívoro;coelho=Herbívoro;tubarão=Carnívoro;porco=Onívoro;zebra=Herbívoro;águia=Carnívoro");
+FF("🐾","Grupos de vertebrados","Ciências","A que grupo pertence: {}?","cachorro=Mamífero;sapo=Anfíbio;cobra=Réptil;pardal=Ave;tubarão=Peixe;baleia=Mamífero;jacaré=Réptil;pinguim=Ave;rã=Anfíbio");
+FF("🕷️","Insetos e aracnídeos","Ciências","O que é? {}","aranha=Aracnídeo;formiga=Inseto;escorpião=Aracnídeo;abelha=Inseto;borboleta=Inseto;carrapato=Aracnídeo");
+FF("🥚","Nascem de ovos?","Ciências","Como nasce: {}?","tartaruga=Ovíparo;baleia=Vivíparo;gato=Vivíparo;pato=Ovíparo;cavalo=Vivíparo;crocodilo=Ovíparo;galinha=Ovíparo");
+FF("🌸","Partes da flor","Ciências","Qual parte da flor? {}","Parte colorida e perfumada=Pétala;Parte feminina=Pistilo;Parte masculina=Estame;Pequenas folhas verdes sob a flor=Sépala;Cabinho que sustenta a flor=Pedúnculo;Parte onde ficam os óvulos=Ovário");
+FF("☀️","Fotossíntese","Ciências","O que é? {}","Gás que as plantas liberam=Oxigênio;Gás que as plantas absorvem=Gás carbônico;Pigmento verde das folhas=Clorofila;Fonte de energia da planta=Luz solar;Líquido que sobe pela raiz=Água");
+FF("🔋","Fontes de energia","Ciências","Renovável ou não renovável? {}","Solar=Renovável;Petróleo=Não renovável;Eólica=Renovável;Carvão=Não renovável;Hidrelétrica=Renovável;Gás natural=Não renovável");
+FF("♻️","Cores da coleta seletiva","Ciências","Qual a cor da lixeira de {}?","papel=Azul;plástico=Vermelha;vidro=Verde;metal=Amarela;lixo orgânico=Marrom");
+FF("🌎","Os três erres","Ciências","Qual atitude? {}","Usar os dois lados da folha=Reutilizar;Comprar só o necessário=Reduzir;Separar o lixo para coleta=Reciclar;Levar sacola de pano ao mercado=Reduzir;Fazer brinquedo com garrafa PET=Reutilizar;Enviar latas para reciclagem=Reciclar");
+FF("🦟","Prevenção da dengue","Ciências","Ajuda a evitar a dengue? {}","Deixar pneus com água parada=Não;Tampar caixas d’água=Sim;Limpar calhas=Sim;Deixar pratinhos de planta com água=Não;Descartar garrafas vazias=Sim;Jogar lixo no quintal=Não");
+FF("💡","Inventores","Ciências","Quem inventou? {}","Lâmpada elétrica=Thomas Edison;Avião 14-Bis=Santos-Dumont;Telefone=Graham Bell;Imprensa de tipos móveis=Gutenberg;Pasteurização=Louis Pasteur;Teoria da relatividade=Einstein");
+
+/* ---------- Geografia e História ---------- */
+FF("🆔","Sigla do estado","Geografia e História","Qual estado tem a sigla {}?","SP=São Paulo;RJ=Rio de Janeiro;MG=Minas Gerais;BA=Bahia;PR=Paraná;RS=Rio Grande do Sul;CE=Ceará;PE=Pernambuco;AM=Amazonas;PA=Pará;GO=Goiás;SC=Santa Catarina");
+FF("🆔","Siglas dos estados (2)","Geografia e História","Qual é a sigla de {}?","Espírito Santo=ES;Mato Grosso=MT;Mato Grosso do Sul=MS;Maranhão=MA;Paraíba=PB;Rio Grande do Norte=RN;Alagoas=AL;Sergipe=SE;Piauí=PI;Tocantins=TO;Rondônia=RO;Distrito Federal=DF");
+FF("🏙️","Capitais do Brasil (2)","Geografia e História","Qual é a capital de {}?","Espírito Santo=Vitória;Mato Grosso=Cuiabá;Mato Grosso do Sul=Campo Grande;Maranhão=São Luís;Paraíba=João Pessoa;Rio Grande do Norte=Natal;Alagoas=Maceió;Sergipe=Aracaju");
+FF("🏙️","Capitais do Brasil (3)","Geografia e História","Qual é a capital de {}?","Piauí=Teresina;Tocantins=Palmas;Rondônia=Porto Velho;Roraima=Boa Vista;Amapá=Macapá;São Paulo=São Paulo;Rio de Janeiro=Rio de Janeiro;Distrito Federal=Brasília");
+FF("🌆","Capitais do mundo","Geografia e História","Qual é a capital de {}?","França=Paris;Itália=Roma;Espanha=Madri;Portugal=Lisboa;Alemanha=Berlim;Japão=Tóquio;Argentina=Buenos Aires;Reino Unido=Londres;Chile=Santiago;Egito=Cairo");
+FF("🌎","Capitais da América do Sul","Geografia e História","Qual é a capital de {}?","Uruguai=Montevidéu;Paraguai=Assunção;Colômbia=Bogotá;Venezuela=Caracas;Equador=Quito;Peru=Lima;Chile=Santiago;Argentina=Buenos Aires");
+FF("🧭","Continentes (2)","Geografia e História","Em qual continente fica {}?","Quênia=África;China=Ásia;Itália=Europa;México=América do Norte;Nova Zelândia=Oceania;Chile=América do Sul;Tailândia=Ásia;África do Sul=África");
+FF("🌳","Biomas do Brasil","Geografia e História","Qual bioma? {}","Maior floresta tropical=Amazônia;Savana brasileira=Cerrado;Planícies alagadas=Pantanal;Vegetação seca do sertão=Caatinga;Floresta da costa brasileira=Mata Atlântica;Campos do Sul=Pampa");
+FF("🗺️","Capitais por região","Geografia e História","Em qual região fica a capital {}?","Manaus=Norte;Salvador=Nordeste;Curitiba=Sul;Goiânia=Centro-Oeste;Belo Horizonte=Sudeste;Recife=Nordeste;Porto Alegre=Sul;Belém=Norte");
+FF("📜","Datas do mundo","Geografia e História","Em que ano ocorreu: {}?","Fim da Segunda Guerra Mundial=1945;Chegada do homem à Lua=1969;Queda do Muro de Berlim=1989;Colombo chega à América=1492;Revolução Francesa=1789;Início da Primeira Guerra Mundial=1914");
+FF("👑","Personagens da história","Geografia e História","Quem foi? {}","Primeiro presidente do Brasil=Deodoro da Fonseca;Primeiro imperador do Brasil=Dom Pedro I;Último imperador do Brasil=Dom Pedro II;Proclamou a Independência=Dom Pedro I;Presidente que construiu Brasília=Juscelino Kubitschek;Chefe dos Inconfidentes=Tiradentes");
+FF("🇧🇷","Símbolos do Brasil","Geografia e História","Qual símbolo? {}","Tem a frase Ordem e Progresso=Bandeira;É cantado em cerimônias=Hino Nacional;Tem estrela e ramos de café e fumo=Armas Nacionais;É o idioma oficial=Língua portuguesa;É a moeda do país=Real");
+FF("🟢","Cores da bandeira","Geografia e História","Que cor? {}","Retângulo do fundo=Verde;Losango=Amarelo;Círculo central=Azul;Faixa com a frase=Branca;As estrelas=Branca;O céu estrelado no círculo=Azul");
+FF("🍲","Típico de qual estado?","Geografia e História","Típico de qual estado? {}","Frevo=Pernambuco;Acarajé=Bahia;Pão de queijo=Minas Gerais;Chimarrão=Rio Grande do Sul;Carimbó=Pará;Bumba meu boi=Maranhão");
+FF("🏛️","Onde fica?","Geografia e História","Onde fica: {}?","Torre Eiffel=Paris;Coliseu=Roma;Estátua da Liberdade=Nova York;Big Ben=Londres;Pirâmides de Gizé=Egito;Muralha da China=China;Machu Picchu=Peru;Taj Mahal=Índia");
+FF("🤝","Direitos e deveres","Geografia e História","Direito ou dever? {}","Ir à escola=Direito;Respeitar os outros=Dever;Ter saúde=Direito;Cuidar do ambiente=Dever;Brincar=Direito;Obedecer às leis=Dever");
+
+/* ---------- Inglês ---------- */
+FF("📅","Dias da semana em inglês","Inglês","Como se diz “{}” em português?","Monday=segunda-feira;Tuesday=terça-feira;Wednesday=quarta-feira;Thursday=quinta-feira;Friday=sexta-feira;Saturday=sábado;Sunday=domingo");
+FF("🗓️","Meses em inglês","Inglês","Como se diz “{}” em português?","January=janeiro;February=fevereiro;March=março;April=abril;May=maio;June=junho;July=julho;August=agosto");
+FF("🎒","Material escolar em inglês","Inglês","Como se diz “{}” em português?","book=livro;pencil=lápis;eraser=borracha;notebook=caderno;backpack=mochila;ruler=régua;pen=caneta;scissors=tesoura");
+FF("🦁","Animais selvagens em inglês","Inglês","Como se diz “{}” em português?","lion=leão;elephant=elefante;tiger=tigre;snake=cobra;bear=urso;giraffe=girafa;frog=sapo");
+
+/* ---------- Lógica ---------- */
+[["🍕","Memória da lanchonete",["🍕","🍔","🍟","🌭","🍿","🥞","🧀","🥐"]],["👻","Memória dos monstrinhos",["👻","🎃","🦇","🕸️","🧙","🐉","👽","🤖"]],["🚜","Memória da fazenda",["🐄","🐖","🐓","🐑","🐴","🌽","🚜","🥕"]],["🔧","Memória das ferramentas",["🔨","🔧","📏","🧲","🔦","🔩","⚙️","✂️"]]].forEach(function(m){M(m[0],m[1],m[2])});
+var IU=function(e,n,G){Q(e,n,"Lógica",function(){var g=pick(G);return{q:"Qual é o intruso?",a:g[3],o:shuf(g)}})};
+IU("🐾","O intruso: animais",[["leão","tigre","onça","mesa"],["cão","gato","peixe","sapato"],["pato","galinha","pombo","cenoura"],["cobra","lagarto","jacaré","bola"],["baleia","golfinho","foca","carro"],["abelha","formiga","mosca","pedra"]]);
+IU("🥕","O intruso: frutas e legumes",[["maçã","pera","uva","cadeira"],["cenoura","batata","beterraba","bola"],["banana","laranja","limão","lápis"],["tomate","alface","couve","sapato"],["manga","mamão","abacaxi","cachorro"],["morango","cereja","amora","tijolo"]]);
+IU("🚦","O intruso: transportes",[["carro","ônibus","moto","banana"],["avião","helicóptero","balão","sapato"],["navio","barco","canoa","mesa"],["trem","metrô","bonde","flor"],["bicicleta","patinete","skate","leite"]]);
+IU("🏅","O intruso: esportes",[["futebol","vôlei","basquete","sorvete"],["natação","corrida","ginástica","televisão"],["tênis","pingue-pongue","badminton","cadeira"],["judô","karatê","capoeira","maçã"],["handebol","rúgbi","beisebol","lápis"]]);
+IU("🏫","O intruso: escola",[["lápis","caneta","borracha","sofá"],["professor","aluno","diretor","pizza"],["caderno","livro","mochila","chuveiro"],["matemática","português","ciências","futebol"],["régua","compasso","esquadro","banana"]]);
+var PT=function(n,E){Q("🧩",n,"Lógica",function(){var e=shuf(E).slice(0,4),c=pick([[0,1],[0,1,2],[0,0,1],[0,1,1]]),L=c.length,r=rnd(0,L-1),cnt=L*2+r,seq=[];for(var i=0;i<cnt;i++)seq.push(e[c[i%L]]);var a=e[c[cnt%L]];return{q:"Qual vem a seguir? "+seq.join(" ")+" ?",a:a,o:shuf(e)}})};
+PT("Padrões de cores",["🔴","🔵","🟢","🟡","🟣","🟠"]);
+PT("Padrões de bichos",["🐶","🐱","🐸","🐵","🐰","🐼"]);
+Q("🔠","Sequência de letras","Lógica",function(){var A="ABCDEFGHIJKLMNOPQRSTUVWXYZ",s=rnd(1,3),i=rnd(0,25-4*s),L=function(k){return A[i+k*s]},a=L(4);return{q:"Qual letra vem depois? "+[0,1,2,3].map(L).join(", ")+", ?",a:a,o:opts(a,function(){return A[Math.max(0,Math.min(25,i+4*s+pick([-3,-2,-1,1,2,3])))]})}});
+FF("📆","Dias da semana","Lógica","Qual dia vem depois de {}?","segunda=terça;terça=quarta;quarta=quinta;quinta=sexta;sexta=sábado;sábado=domingo;domingo=segunda");
+FF("🗓️","Meses do ano","Lógica","Qual mês vem depois de {}?","janeiro=fevereiro;fevereiro=março;março=abril;abril=maio;maio=junho;junho=julho;julho=agosto;agosto=setembro;setembro=outubro;outubro=novembro;novembro=dezembro;dezembro=janeiro");
+FF("🕰️","Lendo o relógio","Lógica","Que horas são? {}","Ponteiro curto no 3 e longo no 12=3h;Ponteiro curto no 6 e longo no 6=6h30;Ponteiro curto no 9 e longo no 12=9h;Ponteiro curto no 12 e longo no 12=12h;Ponteiro curto no 1 e longo no 12=1h;Ponteiro curto no 5 e longo no 12=5h");
+FF("🤔","Charadas","Lógica","O que é, o que é? {}","Quanto mais se tira, maior fica=O buraco;Tem dentes mas não morde=O pente;Tem coroa mas não é rei=O abacaxi;Cai em pé e corre deitada=A chuva;Anda com os pés na cabeça=O piolho;Tem barba mas não é homem=O milho");
+FF("🗣️","Trava-línguas","Lógica","Complete o trava-língua: {}","O rato roeu a roupa do rei de ___=Roma;Três pratos de trigo para três tigres ___=tristes;A aranha arranha a rã, a rã arranha a ___=aranha;O sabiá não sabia que o sábio ___=sabia;O peito do pé de Pedro é preto e o peito do pé de Paulo é ___=preto;O tempo perguntou ao tempo quanto ___=tempo");
+Q("🧠","Pensei num número (soma)","Lógica",function(){var n=rnd(5,50),b=rnd(2,20);return nm("Pensei em um número e somei "+b+". Deu "+(n+b)+". Qual era o número?",n)});
+Q("🍎","Valor da fruta","Lógica",function(){var x=rnd(2,15);return nm("Se 🍎 + 🍎 = "+2*x+", quanto vale 🍎?",x)});
+Q("🍌","Qual é o valor escondido?","Lógica",function(){var a=rnd(3,20),b=rnd(2,20);return nm("🍎 = "+a+" e 🍎 + 🍌 = "+(a+b)+". Quanto vale 🍌?",b)});
+var VF=function(n,s){R2.push(VQ(n,s))};
+VF("V ou F: Natureza","O Sol nasce no leste=V;A Terra gira em torno do Sol=V;Os peixes respiram por pulmões=F;As plantas fazem fotossíntese=V;O morcego é uma ave=F;A baleia é um mamífero=V;A água do mar é doce=F;O gelo derrete com calor=V");
+VF("V ou F: Brasil","A capital do Brasil é Brasília=V;O Brasil fala português=V;O Rio Amazonas fica no Sul do Brasil=F;O Brasil fica na África=F;O Brasil é o maior país da América do Sul=V;O Nordeste é a região mais ao sul=F;O Pantanal é um bioma brasileiro=V;A bandeira do Brasil tem estrelas=V");
+VF("V ou F: Corpo humano","O coração bombeia o sangue=V;Temos três pulmões=F;Os ossos protegem os órgãos=V;O estômago fica na cabeça=F;A pele é o maior órgão do corpo=V;Respiramos pelo nariz e pela boca=V;O cérebro controla o corpo=V;Os rins ficam nos pés=F");
+VF("V ou F: Números","100 é maior que 99=V;7 é um número par=F;Metade de 50 é 25=V;8 × 8 é igual a 64=V;O dobro de 15 é 35=F;0,5 é igual a 1/2=V;1000 tem três zeros=V;9 + 9 é igual a 17=F");
+VF("V ou F: Palavras","“Casa” tem duas sílabas=V;“Feliz” é um substantivo=F;“Correr” é um verbo=V;“Mesa” é um adjetivo=F;“Bonito” é um adjetivo=V;Nomes de pessoas começam com letra maiúscula=V;“Cachorro” se escreve com X=F;“Livro” é um substantivo=V");
+VF("V ou F: Geometria","Um triângulo tem 3 lados=V;Um quadrado tem 5 lados=F;Um círculo tem vértices=F;Um cubo tem 6 faces=V;Um ângulo reto mede 90°=V;Um hexágono tem 6 lados=V;Retas paralelas se cruzam=F;Um retângulo tem 4 ângulos retos=V");
+VF("V ou F: Meio ambiente","Reciclar ajuda o planeta=V;Jogar lixo no rio é correto=F;Plantar árvores melhora o ar=V;Desperdiçar água é bom=F;Fechar a torneira ao escovar os dentes economiza água=V;Queimadas ajudam as florestas=F;Pilhas podem ir no lixo comum=F;Reutilizar embalagens reduz o lixo=V");
+
+/* ---------- Criatividade ---------- */
+WW("👹","Monstro simpático","Dê um nome e conte como ele ajuda as pessoas.",[["Cor: azul","Cor: verde","Cor: roxo","Cor: laranja"],["Poder: soltar bolhas","Poder: dar abraços gigantes","Poder: fazer chover doces"],["Lugar: debaixo da cama","Lugar: na floresta","Lugar: no fundo do mar"]],100);
+WW("🚀","Viagem espacial","Conte como foi sua viagem pelo espaço.",[["Planeta: Marte","Planeta: Saturno","Planeta: um planeta inventado"],["Companheiro: um robô","Companheiro: um alienígena","Companheiro: seu cachorro"],["Problema: acabou o combustível","Problema: a nave quebrou","Problema: surgiu um cometa"]],120);
+WW("🐉","Animal de estimação imaginário","Descreva seu bicho de estimação que não existe.",[["Parece com: um gato com asas","Parece com: um cachorro com escamas","Parece com: um coelho gigante"],["Come: nuvens","Come: pizza","Come: estrelas"],["Sabe: falar","Sabe: voar","Sabe: ficar invisível"]],100);
+WW("🍳","Receita engraçada","Invente uma receita bem engraçada com ingredientes e modo de preparo.",[["Ingrediente: banana","Ingrediente: queijo","Ingrediente: chocolate"],["Ingrediente: gelo","Ingrediente: macarrão","Ingrediente: morango"],["Forno: de brinquedo","Forno: mágico","Forno: movido a energia solar"]],120);
+WW("🏴‍☠️","Diário de um pirata","Escreva uma página do diário de um pirata.",[["Navio: Pérola Negra","Navio: Estrela do Mar","Navio: Trovão Azul"],["Achou: um baú","Achou: um mapa","Achou: uma garrafa com recado"],["Mar: calmo","Mar: com tempestade","Mar: cheio de golfinhos"]],120);
+WW("🗺️","Mapa do tesouro","Conte a aventura de quem encontra um mapa do tesouro.",[["Começa: na escola","Começa: no quintal","Começa: na praia"],["Obstáculo: um rio","Obstáculo: uma caverna","Obstáculo: uma ponte velha"],["Tesouro: moedas de chocolate","Tesouro: livros mágicos","Tesouro: um filhote de dragão"]],120);
+WW("🏙️","Cidade do futuro","Descreva como será a cidade onde você vai morar no futuro.",[["Transporte: carros voadores","Transporte: trens magnéticos","Transporte: bicicletas elétricas"],["Energia: solar","Energia: do vento","Energia: de água"],["Escola: no espaço","Escola: com robôs","Escola: debaixo d’água"]],120);
+
+/* ---------- Artes ---------- */
+FF("🎻","Famílias de instrumentos","Artes","Que tipo de instrumento? {}","Violino=Cordas;Flauta=Sopro;Tambor=Percussão;Trompete=Sopro;Pandeiro=Percussão;Harpa=Cordas;Clarinete=Sopro;Cavaquinho=Cordas");
+FF("🪘","Instrumentos e ritmos","Artes","Em que ritmo ou dança é usado: {}?","Berimbau=Capoeira;Sanfona=Forró;Cuíca=Samba;Zabumba=Forró;Atabaque=Capoeira;Pandeiro=Samba");
+FF("🖼️","Pintores famosos (2)","Artes","Quem pintou? {}","O Grito=Munch;Girassóis=Van Gogh;Retirantes=Portinari;Operários=Tarsila do Amaral;Lírios d’água=Monet;Guernica=Picasso");
+FF("🎨","Misturando tintas","Artes","Que cor surge? {}","Amarelo + azul=Verde;Vermelho + azul=Roxo;Vermelho + amarelo=Laranja;Branco + preto=Cinza;Vermelho + branco=Rosa;Azul + branco=Azul-claro");
+FF("✂️","Técnicas de artes visuais","Artes","Qual técnica? {}","Recortar e colar papéis=Colagem;Modelar argila=Escultura;Pintar com tinta=Pintura;Fazer imagens com câmera=Fotografia;Desenhar muros com tinta spray=Grafite;Desenhar com lápis=Desenho");
+})();
+
+R=R.concat(R2);
+var cat0="Todos",q0="",CB=0,MT=10;
+function ST_(){return S.st=S.st||{ok:0,best:0,earned:0}}
+function today(d){d=d||new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function mis(){var t=today();if(!S.mis||S.mis.d!=t)S.mis={d:t,n:0,ok:0};return S.mis}
+function lvInfo(){var x=S.xp||0,n=1;while(x>=25*(n+1)*n)n++;var b=25*n*(n-1),nx=25*(n+1)*n;return{n:n,p:(x-b)/(nx-b),x:x-b,need:nx-b}}
+var TQ=[],TB=false;
+function tst(m){TQ.push(m);if(!TB)tn()}
+function tn(){var m=TQ.shift();if(!m){TB=false;return}TB=true;var t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(function(){t.classList.remove("on");setTimeout(tn,250)},1500)}
+var LP=[200,200];
+document.addEventListener("pointerdown",function(e){LP=[e.clientX,e.clientY]},true);
+function burst(n,x,y,E){try{if(window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches)return}catch(e){}
+ E=E||["✨","⭐","🎉","🪙","💖"];x=x==null?LP[0]:x;y=y==null?LP[1]:y;
+ for(var i=0;i<n;i++){(function(){var s=document.createElement("span"),a=Math.random()*Math.PI*2,r=40+Math.random()*110;s.className="cf";s.textContent=pick(E);
+  s.style.setProperty("--x",x+"px");s.style.setProperty("--y",y+"px");s.style.setProperty("--dx",Math.cos(a)*r+"px");s.style.setProperty("--dy",(Math.sin(a)*r-60)+"px");s.style.setProperty("--r",rnd(-200,200)+"deg");
+  document.body.appendChild(s);setTimeout(function(){s.remove()},1100)})()}}
+function party(){burst(28,window.innerWidth/2,window.innerHeight/3,["🎉","🎊","✨","⭐","💖","🌈"])}
+function flt(t){var s=document.createElement("span");s.className="flt";s.textContent=t;s.style.left=LP[0]+"px";s.style.top=(LP[1]-30)+"px";document.body.appendChild(s);setTimeout(function(){s.remove()},950)}
+function xpAdd(n){var o=lvInfo().n;S.xp=(S.xp||0)+n;var L=lvInfo().n;if(L>o){tst("⭐ Você subiu para o nível "+L+"!");party();try{if(sndOn&&AX){tone(523,0,.15);tone(659,.12,.15);tone(784,.24,.15);tone(1047,.36,.35)}}catch(e){}}}
+function mission(){var m=mis();if(m.ok)return;m.n++;if(m.n>=MT){m.ok=1;S.coins+=25;ST_().earned+=25;head();tst("🎯 Missão do dia cumprida! +25 moedas 🪙");party()}}
+function fx(ok){var st=ST_();
+ if(ok){CB++;st.ok++;if(CB>st.best)st.best=CB;xpAdd(2);burst(CB>=3?14:7);if(CB>=3){flt("🔥 Combo x"+CB+"!");xpAdd(1)}mission()}else CB=0;
+ var c=$("#cmb");if(c)c.textContent=CB>=2?"🔥 x"+CB:"";
+ if(checkAch())head();save()}
+function chestOpen(){var d=S.daily||{last:"",st:0},t=today();if(d.last==t)return;var y=today(new Date(Date.now()-864e5));d.st=d.last==y?d.st+1:1;d.last=t;S.daily=d;var r=10+Math.min(d.st,7)*5;S.coins+=r;ST_().earned+=r;xpAdd(10);save();head();party();tst("🎁 +"+r+" moedas! Dia "+d.st+" seguido 🔥");home()}
+var AC=[
+["🎯","Primeiros acertos","Acerte 10 perguntas",10,function(){return ST_().ok}],
+["🧠","Cérebro de ouro","Acerte 100 perguntas",100,function(){return ST_().ok}],
+["🏆","Mestre dos jogos","Acerte 500 perguntas",500,function(){return ST_().ok}],
+["👑","Lenda da escola","Acerte 1500 perguntas",1500,function(){return ST_().ok}],
+["🔥","Combo 5","Acerte 5 seguidas",5,function(){return ST_().best}],
+["🌋","Combo 10","Acerte 10 seguidas",10,function(){return ST_().best}],
+["☄️","Combo 20","Acerte 20 seguidas",20,function(){return ST_().best}],
+["🪙","Bolso cheio","Ganhe 200 moedas no total",200,function(){return ST_().earned}],
+["💰","Tesouro","Ganhe 1000 moedas no total",1000,function(){return ST_().earned}],
+["🏦","Banqueiro","Ganhe 5000 moedas no total",5000,function(){return ST_().earned}],
+["⭐","Nível 5","Chegue ao nível 5",5,function(){return lvInfo().n}],
+["🌟","Nível 10","Chegue ao nível 10",10,function(){return lvInfo().n}],
+["💫","Nível 20","Chegue ao nível 20",20,function(){return lvInfo().n}],
+["🎴","Colecionador","Tenha 5 figurinhas",5,function(){return (S.stk||[]).length}],
+["📚","Álbum quase cheio","Tenha 15 figurinhas",15,function(){return (S.stk||[]).length}],
+["🎨","Cheio de estilo","Tenha 5 itens da loja",5,function(){return S.owned.length}],
+["🛍️","Fashion","Tenha 15 itens da loja",15,function(){return S.owned.length}],
+["📅","3 dias seguidos","Abra o baú 3 dias seguidos",3,function(){return (S.daily&&S.daily.st)||0}],
+["🗓️","Semana perfeita","Abra o baú 7 dias seguidos",7,function(){return (S.daily&&S.daily.st)||0}],
+["🐣","Bichinho crescido","Evolua um bichinho até o fim",150,function(){return (S.pet&&S.pet.xp)||0}]];
+function checkAch(){S.ach=S.ach||[];var got=false;AC.forEach(function(a){if(S.ach.indexOf(a[1])<0&&a[4]()>=a[3]){S.ach.push(a[1]);S.coins+=15;got=true;tst("🏅 Conquista: "+a[1]+"! +15 🪙")}});if(got){save();party()}return got}
+function conquistas(){checkAch();head();var A=S.ach||[];
+ $("#main").innerHTML='<div class="card"><h2>🏅 Conquistas</h2><p class="mu">'+A.length+' de '+AC.length+' desbloqueadas. Cada uma dá 🪙 15!</p><div class="ach">'+AC.map(function(a){var v=Math.min(a[3],a[4]()),ok=A.indexOf(a[1])>=0;return '<div class="card ac'+(ok?'':' lock')+'"><span class="e">'+a[0]+'</span><b>'+a[1]+'</b><small class="mu" style="display:block">'+a[2]+'</small><div class="bar" style="margin-top:6px"><i style="width:'+v/a[3]*100+'%"></i></div><small>'+v+'/'+a[3]+'</small></div>'}).join("")+'</div><p></p>'+back()+'</div>'}
+function gridH(){var h="";R.forEach(function(g,i){if(cat0!="Todos"&&g[2]!=cat0)return;if(q0&&(g[1]+" "+g[2]).toLowerCase().indexOf(q0)<0)return;var k=CC[g[2]]||CC["Lógica"];
+ h+='<button class="card game pg" style="--k:'+k[0]+'" onclick="playGame('+i+')"><span class="th" style="background:radial-gradient(circle at 82% 22%,#fff6 0 16%,#0000 17%),radial-gradient(circle at 12% 92%,#fff4 0 26%,#0000 27%),linear-gradient(135deg,'+k[0]+','+k[1]+')"><i>'+g[2]+'</i>'+g[0]+'</span><b>'+g[1]+'</b></button>'});
+ return h||'<p class="mu">Nenhum jogo encontrado 🔎</p>'}
+function home(){CB=0;head();syncCustom();var cs=["Todos"];R.forEach(function(g){if(cs.indexOf(g[2])<0)cs.push(g[2])});
+var L=lvInfo(),m=mis(),d=S.daily||{},done=d.last==today();
+var h='<div class="hero"><h2>Bora jogar e aprender! 🚀</h2><p>'+R.filter(function(g){return !g.cu}).length+' jogos para o 5º ano. Cada acerto vira moedas 🪙</p><div class="lvr"><b>⭐ Nível '+L.n+'</b><div class="bar"><i style="width:'+Math.round(L.p*100)+'%"></i></div><small>'+L.x+' / '+L.need+' XP para o próximo nível</small></div></div>'+
+'<div class="qcs"><div class="card qc"><b>🎁 Baú diário</b><p class="mu">'+(done?'Já aberto hoje! Sequência: '+d.st+' dia'+(d.st>1?'s':'')+' 🔥':'Abra e ganhe moedas. Quanto mais dias seguidos, maior o prêmio!')+'</p>'+(done?'':'<button class="btn" onclick="chestOpen()">Abrir baú</button>')+'</div>'+
+'<div class="card qc"><b>🎯 Missão do dia</b><p class="mu">'+(m.ok?'Cumprida! Volte amanhã ✅':'Acerte '+MT+' perguntas: '+m.n+' / '+MT)+'</p><div class="bar"><i style="width:'+Math.min(100,m.n/MT*100)+'%"></i></div></div></div>'+
+'<input class="inp srch" id="sq" placeholder="🔎 Buscar jogo..." value="'+esc(q0)+'" oninput="q0=this.value.trim().toLowerCase();$(\'#gr\').innerHTML=gridH()">'+
+'<div class="tabs">'+cs.map(function(c){return '<button class="tab'+(c==cat0?' on':'')+'" onclick="cat0=\''+c+'\';home()">'+c+'</button>'}).join("")+'<button class="tab" onclick="conquistas()">🏅 Conquistas</button><button class="tab" onclick="comunidade()">🌎 Comunidade</button><button class="tab" onclick="criar()">🛠️ Criar jogo</button><button class="tab" onclick="sair()">🚪 Sair</button><button class="tab" onclick="banco()">🏦 Banco</button><button class="tab" onclick="pet()">🐣 Bichinho</button><button class="tab" onclick="album()">🎴 Álbum</button><button class="tab" onclick="loja()">🛍️ Loja</button></div><div class="grid" id="gr">'+gridH()+'</div>';
+$("#main").innerHTML=h}
+/* ===== login e criador de jogos ===== */
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var CL=window.claude&&window.claude.use?window.claude:null,DB=null,SH=[],DBP=null;
+/* COLE AQUI o endereço do seu Firebase Realtime Database (veja o passo a passo). Exemplo: "https://meu-projeto-default-rtdb.firebaseio.com" */
+var FIREBASE_URL="https://ano-b-1e910-default-rtdb.firebaseio.com";
+var pollers=[],LIVE=false;
+function rtdb(base){base=base.replace(/\/+$/,"");
+function j(r){if(!r.ok)throw new Error("http");return r.json()}
+return{collection:function(c){return{onSnapshot:function(cb){var last=null;
+function poll(){fetch(base+"/"+c+".json").then(j).then(function(o){LIVE=true;var str=JSON.stringify(o||{});if(str===last)return;last=str;o=o||{};cb({docs:Object.keys(o).map(function(id){return{id:id,data:function(){return o[id]}}})})}).catch(function(){LIVE=false})}
+pollers.push(poll);poll();setInterval(poll,6000)}}},
+doc:function(p){return{get:function(){return fetch(base+"/"+p+".json").then(j).then(function(v){return{exists:v!=null,data:function(){return v}}})},
+set:function(v){return fetch(base+"/"+p+".json",{method:"PUT",body:JSON.stringify(v)}).then(function(r){if(!r.ok)throw new Error("http");pollers.forEach(function(f){f()})})}}}}}
+function getDB(){return CL?CL.use("db"):Promise.resolve(rtdb(FIREBASE_URL))}
+function dbInit(){if(!CL&&!FIREBASE_URL){DBP=Promise.resolve(null);return}
+DBP=new Promise(function(res){var t=setTimeout(function(){res(null)},6000);
+getDB().then(function(d){clearTimeout(t);if(!d){res(null);return}DB=d;res(d);
+migrate();d.collection("games").onSnapshot(function(snap){SH=[];snap.docs.forEach(function(x){var v=x.data()||{};(Array.isArray(v.items)?v.items:[]).forEach(function(g){if(okg(g)){g=Object.assign({},g);g.by="a:"+x.id;g.byName=String(v.name||"Jogador").slice(0,30);SH.push(g)}})});if(document.querySelector(".hero"))home();else if(document.querySelector("#com")&&!($("#imp")&&$("#imp").value))comunidade()},function(){})}).catch(function(){clearTimeout(t);res(null)})})}
+function migrate(){if(!DB||!U||!U.key||!(S.custom||[]).length)return;var mine0=S.custom.filter(function(g){return g.byName==U.name&&okg(g)});if(!mine0.length)return;DB.doc("games/"+U.key).get().then(function(x){var v=x.exists?x.data():null,cur=v&&Array.isArray(v.items)?v.items:[],ids={};cur.forEach(function(g){ids[g.id]=1});var add=mine0.filter(function(g){return !ids[g.id]}).map(function(g){var c=Object.assign({},g);delete c.sh;return c});if(!add.length)return;return DB.doc("games/"+U.key).set({name:U.name,items:cur.concat(add)}).then(function(){S.custom=S.custom.filter(function(g){return mine0.indexOf(g)<0});save();if(document.querySelector("#com"))comunidade()})}).catch(function(){})}
+function enter(u){U=u;try{localStorage.setItem("jogos5user",JSON.stringify(U))}catch(e){}load();home();migrate()}
+function sair(){try{localStorage.removeItem("jogos5user")}catch(e){}U=null;login()}
+function nkey(n){return String(n).trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]/g,"")}
+function hsh(k,p){var s="jogos5|"+k+":"+p;if(window.crypto&&crypto.subtle&&window.TextEncoder)return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2)}).join("")});var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return Promise.resolve("d"+(h>>>0).toString(36))}
+function accGet(k,d){if(d)return d.doc("accounts/"+k).get().then(function(x){return x.exists?x.data():null});try{var r=localStorage.getItem("jogos5acc:"+k);return Promise.resolve(r?JSON.parse(r):null)}catch(e){return Promise.resolve(null)}}
+function accSet(k,v,d){if(d)return d.doc("accounts/"+k).set(v);try{localStorage.setItem("jogos5acc:"+k,JSON.stringify(v))}catch(e){}return Promise.resolve()}
+function login(){$("#ttl").textContent="Escola dos Jogos";
+$("#main").innerHTML='<div class="card" style="text-align:center"><h2>👋 Bem-vindo(a)!</h2><p>Entre com sua conta ou crie uma nova.</p><input class="inp" id="un" maxlength="16" placeholder="Seu nome" autocomplete="username"><input class="inp" id="pw" type="password" maxlength="30" placeholder="Senha (mínimo 4)" autocomplete="current-password"><p id="fb" class="mu"></p><div class="row" style="justify-content:center"><button class="btn" id="li">Entrar</button><button class="btn g" id="ca">Criar conta</button></div><p></p><button class="btn g" id="gu">Entrar como convidado</button><p class="mu" id="md"></p></div>';
+function msg(t){var f=$("#fb");if(f)f.textContent=t}
+$("#gu").onclick=function(){enter({id:"guest",name:"Convidado"})};
+(DBP||Promise.resolve(null)).then(function(d){var m=$("#md");if(m)m.textContent=d?"🌐 Contas e jogos compartilhados entre todos os aparelhos.":"📱 Sem conexão com a comunidade: sua conta fica só neste aparelho."});
+function go(create){var name=$("#un").value.trim().replace(/\s+/g," "),pw=$("#pw").value,k=nkey(name);
+ if(!/^[A-Za-zÀ-ÿ0-9 ]{3,16}$/.test(name)||k.length<3)return msg("O nome precisa ter de 3 a 16 letras ou números.");
+ if(k=="convidado"||k=="guest")return msg("Esse nome não pode ser usado.");
+ if(pw.length<4)return msg("A senha precisa ter pelo menos 4 caracteres.");
+ msg("Um instante...");$("#li").disabled=$("#ca").disabled=true;
+ (DBP||Promise.resolve(null)).then(function(d){return hsh(k,pw).then(function(h){return accGet(k,d).then(function(a){
+  if(create){if(a)return msg("Já existe uma conta com esse nome. Escolha outro nome.");
+   return accSet(k,{name:name,h:h},d).then(function(){enter({id:"a:"+k,key:k,name:name,online:!!d})})}
+  if(!a||a.h!==h)return msg("Nome ou senha incorretos.");
+  enter({id:"a:"+k,key:k,name:String(a.name||name),online:!!d})})})}).catch(function(){msg("Não deu certo. Tente de novo.")}).then(function(){var x=$("#li"),y=$("#ca");if(x)x.disabled=false;if(y)y.disabled=false})}
+$("#li").onclick=function(){go(false)};$("#ca").onclick=function(){go(true)}}
+function mine(){return SH.filter(function(g){return U&&g.by==U.id}).map(function(g){g.sh=1;return g}).concat(S.custom||[])}
+function syncCustom(){R=R.filter(function(g){return !g.cu});SH.concat(S.custom||[]).forEach(function(c){var e=[esc(c.emoji),esc(c.title),"Jogos criados",function(){quiz(esc(c.subject)+" · "+esc(c.title),genC(c),0)}];e.cu=1;R.push(e)})}
+function genC(c){return function(){var x=pick(c.qs);return{q:esc(x.q),a:esc(x.o[x.a]),o:shuf(x.o.map(esc))}}}
+var cr0=function(){return{subj:"",emoji:"🧠",title:"",qs:[],d:{q:"",o:["","","",""],a:0}}},cr=cr0();
+function pubLogin(){$("#ttl").textContent="Escola dos Jogos";
+$("#main").innerHTML='<div class="card" style="text-align:center"><h2>🔒 Entre para publicar</h2><p>Para publicar seu jogo, entre com seu nome e senha. Suas perguntas ficam guardadas.</p><input class="inp" id="pn" maxlength="16" placeholder="Seu nome" autocomplete="username"><input class="inp" id="pp" type="password" maxlength="30" placeholder="Senha (mínimo 4)" autocomplete="current-password"><p id="pf" class="mu"></p><div class="row" style="justify-content:center"><button class="btn" id="pl">Entrar</button><button class="btn g" id="pc">Criar conta</button></div><p></p><button class="btn g" id="pv">← Voltar ao jogo</button></div>';
+function m(t){var f=$("#pf");if(f)f.textContent=t}
+function fin(u,carry){var keep=S;U=u;try{localStorage.setItem("jogos5user",JSON.stringify(U))}catch(e){}load();if(carry){S=Object.assign(S,keep);save()}head();migrate();criar()}
+function go(create){var name=$("#pn").value.trim().replace(/\s+/g," "),pw=$("#pp").value,k=nkey(name);
+ if(!/^[A-Za-zÀ-ÿ0-9 ]{3,16}$/.test(name)||k.length<3)return m("O nome precisa ter de 3 a 16 letras ou números.");
+ if(k=="convidado"||k=="guest")return m("Esse nome não pode ser usado.");
+ if(pw.length<4)return m("A senha precisa ter pelo menos 4 caracteres.");
+ m("Um instante...");$("#pl").disabled=$("#pc").disabled=true;
+ (DBP||Promise.resolve(null)).then(function(d){return hsh(k,pw).then(function(h){return accGet(k,d).then(function(a){
+  if(create){if(a)return m("Já existe uma conta com esse nome. Escolha outro nome.");
+   return accSet(k,{name:name,h:h},d).then(function(){fin({id:"a:"+k,key:k,name:name,online:!!d},true)})}
+  if(!a||a.h!==h)return m("Nome ou senha incorretos.");
+  fin({id:"a:"+k,key:k,name:String(a.name||name),online:!!d},false)})})}).catch(function(){m("Não deu certo. Tente de novo.")}).then(function(){var x=$("#pl"),y=$("#pc");if(x)x.disabled=false;if(y)y.disabled=false})}
+$("#pl").onclick=function(){go(false)};$("#pc").onclick=function(){go(true)};$("#pv").onclick=function(){criar()}}
+function criar(){var SB=["Matemática","Português","Ciências","Geografia","História","Inglês","Artes","Outra"],EM=["🧠","📐","📖","🔬","🌎","🏛️","🇬🇧","🎨","⭐"];
+var shared=function(){return !!(DB&&U&&U.key)};
+function sv(){cr.title=$("#tt").value;cr.d.q=$("#qq").value;document.querySelectorAll(".oo").forEach(function(x){cr.d.o[+x.dataset.i]=x.value});var r=document.querySelector("[name=ok]:checked");cr.d.a=r?+r.value:0}
+function msg(t){$("#fb").textContent=t}
+function saveMine(items){return DB.doc("games/"+U.key).set({name:U.name,items:items.map(function(g){var c=Object.assign({},g);delete c.sh;return c})})}
+function d(){var ms=mine();$("#main").innerHTML='<div class="card"><h2>🛠️ Criar jogo</h2><p>Criar um jogo custa <b>🪙 100</b> (você tem 🪙 '+S.coins+'). Jogos criados não dão moedas.</p><p class="mu">'+(!(U&&U.key)?'🔒 Você pode montar seu jogo, mas para publicar precisa entrar com nome e senha.':shared()?'✅ Seu jogo vai aparecer na aba 🌎 Comunidade, para todo mundo, em qualquer aparelho.':'📱 Seu jogo vai ficar na aba 🌎 Comunidade só deste aparelho. Para todos verem, abra o link publicado e entre com uma conta (convidado não vale).')+'</p><b>1. Escolha a matéria</b><div class="chips">'+SB.map(function(x){return '<button class="tab'+(cr.subj==x?' on':'')+'" data-s="'+x+'">'+x+'</button>'}).join("")+'</div><p><b>2. Nome e figura do jogo</b></p><input class="inp" id="tt" maxlength="40" placeholder="Nome do jogo" value="'+esc(cr.title)+'"><div class="chips">'+EM.map(function(x){return '<button class="tab'+(cr.emoji==x?' on':'')+'" data-e="'+x+'">'+x+'</button>'}).join("")+'</div><p><b>3. Suas perguntas ('+cr.qs.length+', mínimo 5)</b></p><input class="inp" id="qq" placeholder="Escreva a pergunta" value="'+esc(cr.d.q)+'">'+
+[0,1,2,3].map(function(i){return '<div class="row" style="flex-wrap:nowrap"><input type="radio" name="ok" value="'+i+'"'+(cr.d.a==i?' checked':'')+'><input class="inp oo" data-i="'+i+'" placeholder="Resposta '+(i+1)+'" value="'+esc(cr.d.o[i])+'"></div>'}).join("")+
+'<p class="mu">Marque a bolinha da resposta certa.</p><button class="btn g" id="ad">+ Adicionar pergunta</button>'+cr.qs.map(function(x,i){return '<p>'+(i+1)+'. '+esc(x.q)+' <button class="tab" data-x="'+i+'">✖</button></p>'}).join("")+'<p id="fb" class="mu"></p><div class="row">'+back()+'<button class="btn" id="pb">Publicar por 🪙 100</button></div>'+
+(ms.length?'<h3>Seus jogos</h3>'+ms.map(function(c){return '<p>'+c.emoji+' '+esc(c.title)+' ('+esc(c.subject)+') <button class="tab" data-dc="'+c.id+'">Excluir</button></p>'}).join(""):"")+'</div>';
+document.querySelectorAll("[data-s]").forEach(function(b){b.onclick=function(){sv();cr.subj=b.dataset.s;d()}});
+document.querySelectorAll("[data-e]").forEach(function(b){b.onclick=function(){sv();cr.emoji=b.dataset.e;d()}});
+document.querySelectorAll("[data-x]").forEach(function(b){b.onclick=function(){sv();cr.qs.splice(+b.dataset.x,1);d()}});
+document.querySelectorAll("[data-dc]").forEach(function(b){b.onclick=function(){sv();var id=b.dataset.dc;S.custom=(S.custom||[]).filter(function(c){return c.id!=id});save();
+if(shared())saveMine(SH.filter(function(g){return g.by==U.id&&g.id!=id})).then(d,d);else d()}});
+$("#ad").onclick=function(){sv();var q=cr.d.q.trim(),o=cr.d.o.map(function(x){return x.trim()});
+if(!q||o.some(function(x){return !x}))return msg("Preencha a pergunta e as 4 respostas.");
+if(new Set(o).size<4)return msg("As 4 respostas precisam ser diferentes.");
+cr.qs.push({q:q,o:o,a:cr.d.a});cr.d=cr0().d;d()};
+$("#pb").onclick=function(){sv();
+if(!cr.subj)return msg("Escolha a matéria do jogo.");
+if(cr.title.trim().length<3)return msg("Dê um nome ao jogo.");
+if(cr.qs.length<5)return msg("Faltam "+(5-cr.qs.length)+" perguntas.");
+if(!(U&&U.key))return pubLogin();
+if(S.coins<100)return msg("Criar um jogo custa 🪙 100. Você tem 🪙 "+S.coins+". Jogue mais para juntar moedas!");
+var g={id:""+Date.now(),title:cr.title.trim(),subject:cr.subj,emoji:cr.emoji,qs:cr.qs,by:U.id,byName:U.name};
+function ok(){S.coins-=100;save();head();cr=cr0();var t=$("#toast");t.textContent="Jogo publicado! −100 moedas 🪙";t.classList.add("on");setTimeout(function(){t.classList.remove("on")},1800);comunidade()}
+if(shared())saveMine(SH.filter(function(x){return x.by==U.id}).concat([g])).then(ok).catch(function(){msg("Não consegui publicar para todos. Peça permissão para interagir com este site.")});
+else{S.custom=(S.custom||[]).concat([g]);ok()}}}
+d()}
+/* ===== comunidade ===== */
+var comSub="Todas";
+function okg(g){return !!g&&typeof g.title=="string"&&g.title.length>=1&&g.title.length<=60&&typeof g.subject=="string"&&g.subject.length<=30&&typeof g.emoji=="string"&&g.emoji.length<=8&&g.id!=null&&Array.isArray(g.qs)&&g.qs.length>=5&&g.qs.length<=60&&g.qs.every(function(x){return !!x&&typeof x.q=="string"&&x.q.length>0&&x.q.length<=200&&typeof x.a=="number"&&x.a>=0&&x.a<=3&&x.a%1==0&&Array.isArray(x.o)&&x.o.length==4&&x.o.every(function(o){return typeof o=="string"&&o.length>0&&o.length<=120})&&new Set(x.o).size==4})}
+function enc(g){return btoa(unescape(encodeURIComponent(JSON.stringify({title:g.title,subject:g.subject,emoji:g.emoji,byName:g.byName||"",qs:g.qs}))))}
+function dec(t){try{var o=JSON.parse(decodeURIComponent(escape(atob(String(t).trim().replace(/\s+/g,"")))));o.id="x";return okg(o)?o:null}catch(e){return null}}
+function comunidade(){
+ syncCustom();
+ var seen={},all=[];
+ SH.concat(S.custom||[]).forEach(function(g){if(okg(g)&&!seen[g.id]){seen[g.id]=1;all.push(g)}});
+ all.sort(function(a,b){return (+b.id||0)-(+a.id||0)});
+ var subs=["Todas"];all.forEach(function(g){if(subs.indexOf(g.subject)<0)subs.push(g.subject)});
+ if(subs.indexOf(comSub)<0)comSub="Todas";
+ var list=all.filter(function(g){return comSub=="Todas"||g.subject==comSub});
+ var live=!!(DB&&LIVE);
+ $("#main").innerHTML='<div id="com"><div class="hero"><h2>🌎 Comunidade</h2><p>Jogos criados por outras crianças. Jogue e descubra!</p></div>'+
+ '<p class="mu">'+(live?'🌐 Ao vivo: você vê os jogos de todo mundo, em qualquer aparelho.':DB?'⚠️ Não consegui falar com o banco da comunidade. No Firebase, em Realtime Database → Regras, deixe leitura e escrita liberadas.':'📱 Você está vendo só os jogos deste aparelho.')+'</p>'+
+ '<div class="tabs" style="position:static">'+subs.map(function(x,i){return '<button class="tab'+(x==comSub?' on':'')+'" data-s="'+i+'">'+esc(x)+'</button>'}).join("")+'</div>'+
+ '<div class="grid">'+(list.length?list.map(function(g,i){return '<div class="card" style="text-align:center"><span style="font-size:2.3rem;display:block">'+esc(g.emoji)+'</span><b>'+esc(g.title)+'</b><small class="mu" style="display:block">'+esc(g.subject)+' · '+g.qs.length+' perguntas<br>por '+esc(g.byName||"Jogador")+'</small><p></p><button class="btn" data-p="'+i+'">▶ Jogar</button>'+(U&&g.by==U.id?' <button class="btn g" data-c="'+i+'">📤 Código</button>':'')+'</div>'}).join(""):'<p class="mu">Ainda não há jogos aqui. Seja o primeiro: crie um em 🛠️ Criar jogo!</p>')+'</div>'+
+ '<div class="card" style="margin-top:14px"><b>📥 Importar jogo por código</b><p class="mu">Recebeu um código de um amigo? Cole aqui. Serve para trocar jogos mesmo sem internet.</p><textarea id="imp" style="min-height:70px"></textarea><p id="fb" class="mu"></p><div id="cd"></div><div class="row">'+back()+'<button class="btn" id="im">Importar</button></div></div></div>';
+ document.querySelectorAll("#com [data-s]").forEach(function(b){b.onclick=function(){comSub=subs[+b.dataset.s];comunidade()}});
+ document.querySelectorAll("#com [data-p]").forEach(function(b){b.onclick=function(){var g=list[+b.dataset.p];quiz(esc(g.subject)+" · "+esc(g.title),genC(g),0)}});
+ document.querySelectorAll("#com [data-c]").forEach(function(b){b.onclick=function(){$("#cd").innerHTML='<p class="mu">Copie este código e mande para quem quiser:</p><textarea readonly id="cdt" style="min-height:70px"></textarea>';var t=$("#cdt");t.value=enc(list[+b.dataset.c]);t.focus();t.select()}});
+ $("#im").onclick=function(){var o=dec($("#imp").value);if(!o){$("#fb").textContent="Código inválido. Copie o código inteiro, sem cortar.";return}
+  S.custom=(S.custom||[]).concat([{id:""+Date.now(),title:o.title,subject:o.subject,emoji:o.emoji,qs:o.qs,by:U?U.id:"guest",byName:String(o.byName||"").slice(0,30)}]);save();comunidade()}
+}
+/* esconde o cabeçalho roxo durante os jogos */
+function playGame(i){document.body.classList.add("playing");window.scrollTo(0,0);R[i][3]()}
+["home","loja","criar","comunidade","login","pubLogin","sair"].forEach(function(n){var f=window[n];if(typeof f!="function")return;window[n]=function(){document.body.classList.remove("playing");return f.apply(this,arguments)}});
+var _quiz=quiz;quiz=function(){document.body.classList.add("playing");return _quiz.apply(this,arguments)};
+dbInit();
+if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol))window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+if(U&&U.id!="guest"&&String(U.id).indexOf("a:")!=0){U=null;try{localStorage.removeItem("jogos5user")}catch(e){}}
+if(U)home();else login();
+</script>
+<script>
+/* bolhas de emojis flutuando no fundo */
+(function(){try{var E=["⭐","✏️","📚","🔢","🚀","🎨","🪙","🧠","🌈","🔬","🎵","🌍","💡","🧩"],d=document.createElement("div");d.className="fx";d.setAttribute("aria-hidden","true");
+for(var i=0;i<7;i++){var s=document.createElement("span");s.textContent=E[i%E.length];s.style.left=(6+i*14)%94+"%";s.style.animationDuration=(22+(i*5)%18)+"s";s.style.animationDelay=(-i*3.1)+"s";s.style.fontSize=(1.3+(i%4)*.35)+"rem";d.appendChild(s)}
+document.body.insertBefore(d,document.body.firstChild);["b1","b2","b3"].forEach(function(c){var b=document.createElement("div");b.className="blob "+c;b.setAttribute("aria-hidden","true");document.body.appendChild(b)})}catch(e){}})();
+(function(){try{var h=document.querySelector("header");if(!h)return;var u=function(){var v=h.offsetHeight;if(v)document.documentElement.style.setProperty("--hh",(v+8)+"px")};u();window.addEventListener("resize",u);if(window.ResizeObserver)new ResizeObserver(u).observe(h)}catch(e){}})();
+</script>
+</body>
+</html>
